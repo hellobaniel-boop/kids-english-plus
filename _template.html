@@ -401,7 +401,8 @@ function matches(v, q){
   if (!q) return true;
   const t = T.get(v.topic);
   const hay = [v.label, v.chan, v.kname, v.tag, v.real, t.name, t.en, DATA.topicKeys[v.topic] || ''].join(' ').toLowerCase();
-  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w =>
+    /^[a-z0-9]{1,4}$/.test(w) ? new RegExp('\\b' + w + '\\b', 'i').test(hay) : hay.includes(w));
 }
 
 /* ---------- head / chips ---------- */

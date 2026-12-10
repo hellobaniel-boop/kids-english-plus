@@ -90,14 +90,19 @@ CH_KR = {
     "Little School": "리틀스쿨",
     "KLT": "KLT",
     "Storytime Read Alouds": "그림책 낭독",
+    "Disney Jr.": "디즈니 주니어",
+    "Little Fox - Kids Stories and Songs": "리틀폭스",
+    "A*List! English Learning Videos for Kids": "에이리스트",
+    "Preschool Prep Company": "프리스쿨프렙",
+    "Kids Academy": "키즈아카데미",
 }
 
 TOPIC_KEYS = {
-    "phonics": "파닉스 알파벳 음가 단모음 CVC 블렌딩 매직이 장모음 이중모음 사이트워드",
-    "math": "수학 숫자 연산 구구단 수개념 나눗셈 시계 자릿값 큰수 돈 측정 분수",
-    "science": "과학 실험 우주 자연 동물 물질 힘 운동 몸 에밀리 원더랩",
-    "story": "동화 이야기 애니메이션 낭독 그림책 페파피그 블루이 개비 퍼핀락 아서 매직스쿨버스",
-    "readers": "리더스 원서 책 낭독 챕터북 밥북스 하퍼키즈 스토리라인 옥스포드 레이디버드",
+    "phonics": "파닉스",
+    "math": "수학 수개념",
+    "science": "과학 실험",
+    "story": "동화 이야기",
+    "readers": "리더스 원서",
 }
 
 # 화면에 보일 짧은 채널명
@@ -116,6 +121,10 @@ CH_SHORT = {
     "Bluey - Official Channel": "Bluey",
     "The Berenstain Bears - Official": "Berenstain Bears",
     "Free School": "FreeSchool",
+    "Disney Jr.": "Disney Jr.",
+    "Little Fox - Kids Stories and Songs": "Little Fox",
+    "A*List! English Learning Videos for Kids": "A*List",
+    "Kids Academy": "Kids Academy",
 }
 
 videos = []
