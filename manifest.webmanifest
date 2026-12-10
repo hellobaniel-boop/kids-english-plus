@@ -1,7 +1,7 @@
 {
   "name": "투아이 초등 영어영상",
   "short_name": "초등 영어영상",
-  "description": "6세~초등, 파닉스·수개념·과학실험·스토리·리더스 5가지 주제로 고른 영어영상 180편.",
+  "description": "6세~초등, 파닉스 6단계·수개념·과학실험·스토리 시리즈·리더스 5가지 주제로 고른 영어영상 300편.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,9 +11,28 @@
   "background_color": "#FFFBF4",
   "theme_color": "#FFFBF4",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }

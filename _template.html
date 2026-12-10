@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>투아이 초등 영어영상 · 주제별 5가지</title>
-<meta name="description" content="6세~초등, 파닉스·수개념·과학실험·스토리·리더스 5가지 주제로 고른 영어영상 180편. 공식 채널 영상만 담았어요.">
+<meta name="description" content="6세~초등, 파닉스 6단계·수개념·과학실험·스토리 시리즈·리더스 5가지 주제로 고른 영어영상 300편. 공식 채널 영상만 담았어요.">
 <meta name="theme-color" content="#FFFBF4">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
@@ -184,6 +184,7 @@ a{color:inherit}
   align-self:flex-start; font:inherit; font-size:10.5px; font-weight:800; letter-spacing:.01em;
   border-radius:7px; padding:2px 7px; margin-bottom:1px;
 }
+.card .kbd.stepbadge{letter-spacing:.02em; border:1px solid currentColor; border-color:currentColor; background-clip:padding-box; font-weight:800}
 .card h3{margin:0; font-size:14.6px; font-weight:800; letter-spacing:-.025em; line-height:1.4}
 .card .chan{margin:0; font-size:11.4px; font-weight:700; color:var(--ink-mute); letter-spacing:0}
 .card .why{margin:2px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.58}
@@ -267,7 +268,7 @@ a{color:inherit}
   <header class="hero">
     <p class="eyebrow">투아이 <span class="dot"></span> 6세 ~ 초등</p>
     <h1>주제로 고르는 <b>영어영상</b></h1>
-    <p class="sub">파닉스 · 수개념 · 과학실험 · 스토리 · 리더스<br>공식 채널에서 확인한 영상만 담았어요.</p>
+    <p class="sub">파닉스 6단계 · 수개념 · 과학실험 · 스토리 시리즈 · 리더스<br>공식 채널에서 확인한 영상만 담았어요.</p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -289,7 +290,7 @@ a{color:inherit}
   </main>
 
   <div class="foot-note">
-    <b>영상 <span id="footCount">180</span>편 · 2026-12-10 확인</b><br>
+    <b>영상 <span id="footCount">300</span>편 · 2026-12-10 확인</b><br>
     모든 영상은 유튜브 공식 채널의 것이고, 앱 안에서 바로 재생되는지(임베드 허용)를 하나씩 확인했어요. 재생이 안 되는 영상이 있으면 알려 주세요. 기록(즐겨찾기·최근 본·오늘 본)은 이 기기에만 저장돼요.
   </div>
 </div>
@@ -455,7 +456,7 @@ function cardHTML(v){
     '</button>' +
     '<button class="fav" data-fav="' + v.vid + '" aria-pressed="' + fav + '" aria-label="즐겨찾기">' + (fav ? '❤️' : '♡') + '</button>' +
     '<div class="body">' +
-      '<span class="chip-tag kbd" style="background:' + t.soft + ';color:' + t.color + '">' + esc(t.emoji + ' ' + v.tag) + '</span>' +
+      '<span class="chip-tag kbd' + (v.step ? ' stepbadge' : '') + '" style="background:' + t.soft + ';color:' + t.color + '">' + esc(v.step ? v.step + ' · ' + v.tag.replace(/^\d+\.\s*/, '') : t.emoji + ' ' + v.tag) + '</span>' +
       '<h3>' + esc(v.label) + '</h3>' +
       '<p class="chan">' + esc(v.chan) + (v.kname ? ' · ' + esc(v.kname) : '') + '</p>' +
       '<p class="why">' + esc(v.why) + '</p>' +
@@ -538,7 +539,7 @@ function openVideo(vid){
   const v = V.get(vid); if (!v) return;
   curVid = vid;
   const t = T.get(v.topic);
-  $('#sheetKicker').textContent = t.emoji + ' ' + t.name + ' · ' + v.tag;
+  $('#sheetKicker').textContent = t.emoji + ' ' + t.name + ' · ' + (v.step ? v.step + ' · ' + v.tag.replace(/^\d+\.\s*/, '') : v.tag);
   $('#sheetTitle').textContent = v.label;
   $('#sheetMeta').textContent = v.chan + (v.dur ? ' · ' + v.dur : '');
   $('#sheetWhy').innerHTML = '<b>왜 좋아요</b> — ' + esc(v.why);
