@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>투아이 초등 영어영상 · 주제별 5가지</title>
+<meta name="description" content="6세~초등, 파닉스·수개념·과학실험·스토리·리더스 5가지 주제로 고른 영어영상 70편. 공식 채널 영상만 담았어요.">
+<meta name="theme-color" content="#FFFBF4">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="초등 영어영상">
+<meta name="application-name" content="초등 영어영상">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --cream:#FFFBF4; --paper:#FFFFFF; --cream2:#FBF4E9; --cream3:#F4E9D8;
+  --ink:#33302A; --ink-soft:#6E675D; --ink-mute:#9C9384;
+  --sage:#6F8F6C; --sage-deep:#45624A; --sage-soft:#E8F0E4;
+  --wood:#B98B5E; --wood-deep:#8A6034; --wood-soft:#F5E6D2;
+  --heart:#D9634F; --heart-soft:#FBE6E1;
+  --line:rgba(51,48,42,.09); --line-strong:rgba(51,48,42,.16);
+  --shadow:0 3px 14px rgba(150,120,88,.09);
+  --shadow-lg:0 14px 38px rgba(105,80,58,.22);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.62; letter-spacing:-.012em;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom)); overflow-x:hidden;
+}
+.wrap{max-width:560px; margin:0 auto; min-height:100vh; position:relative}
+button{font:inherit; color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sage); outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:calc(22px + env(safe-area-inset-top)) 20px 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #FBEACB 0%, rgba(251,234,203,0) 58%),
+    radial-gradient(110% 80% at 0% 6%, #E9F0E3 0%, rgba(233,240,227,0) 55%),
+    linear-gradient(180deg,#FFFDF9 0%, #FFFBF4 100%);
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  margin:0 0 10px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--wood-deep); display:flex; align-items:center; gap:7px;
+}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--sage);display:inline-block}
+.hero h1{margin:0; font-size:25px; line-height:1.3; font-weight:800; letter-spacing:-.04em}
+.hero h1 b{color:var(--sage-deep)}
+.hero p.sub{margin:9px 0 0; font-size:13.2px; color:var(--ink-soft); line-height:1.65}
+.stats{display:flex; gap:7px; margin-top:14px; flex-wrap:wrap}
+.stat{
+  background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:11px;
+  padding:6px 10px; font-size:11.5px; color:var(--ink-soft); font-weight:600;
+}
+.stat b{color:var(--sage-deep); font-weight:800}
+
+/* ---------- search + saves ---------- */
+.bar{padding:14px 20px 0; display:flex; gap:8px; align-items:center}
+.search{
+  flex:1; position:relative; display:flex; align-items:center;
+  background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+}
+.search svg{position:absolute; left:12px; width:16px; height:16px; fill:none; stroke:var(--ink-mute); stroke-width:2; pointer-events:none}
+.search input{
+  width:100%; border:0; background:transparent; padding:12px 38px 12px 36px; font:inherit; font-size:14px;
+  color:var(--ink); border-radius:14px; min-height:46px;
+}
+.search input::placeholder{color:var(--ink-mute)}
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
+.search .clr{
+  position:absolute; right:6px; width:30px; height:30px; border:0; background:var(--cream2);
+  border-radius:50%; color:var(--ink-soft); font-size:14px; cursor:pointer; display:none; place-items:center;
+}
+.search .clr.on{display:grid}
+.saves{display:flex; gap:7px; padding:9px 20px 0; overflow-x:auto; scrollbar-width:none}
+.saves::-webkit-scrollbar{display:none}
+.save{
+  appearance:none; border:1px solid var(--line); background:var(--paper); border-radius:999px;
+  padding:7px 12px; font-size:12.2px; font-weight:700; color:var(--ink-soft); cursor:pointer;
+  display:inline-flex; align-items:center; gap:6px; min-height:38px; flex:none; transition:.16s;
+}
+.save b{font-size:11px; color:var(--ink-mute); font-weight:800}
+.save[aria-pressed="true"]{background:var(--sage-soft); border-color:rgba(111,143,108,.35); color:var(--sage-deep)}
+.save[aria-pressed="true"] b{color:var(--sage-deep)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky; top:0; z-index:40; display:flex; gap:4px; padding:8px 12px;
+  background:rgba(255,251,244,.95); backdrop-filter:saturate(170%) blur(12px);
+  -webkit-backdrop-filter:saturate(170%) blur(12px); border-bottom:1px solid var(--line);
+}
+.tab{
+  flex:1; appearance:none; border:1px solid transparent; background:transparent; cursor:pointer;
+  font-size:11.8px; font-weight:700; letter-spacing:-.02em; color:var(--ink-soft);
+  padding:6px 1px 5px; border-radius:14px; transition:.18s;
+  display:flex; flex-direction:column; align-items:center; gap:1px; min-height:54px; justify-content:center;
+}
+.tab .em{font-size:17px; line-height:1.15}
+.tab .n{font-size:9.5px; font-weight:800; opacity:.55}
+.tab[aria-selected="true"]{
+  background:var(--paper); color:var(--ink); border-color:var(--line-strong);
+  box-shadow:0 3px 12px rgba(110,140,105,.14);
+}
+.tab[aria-selected="true"] .n{opacity:.8}
+
+/* ---------- section head ---------- */
+.head{padding:18px 20px 0}
+.head h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.035em; display:flex; align-items:center; gap:8px}
+.head h2 .em{font-size:18px}
+.head h2 .cnt{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--ink-mute); letter-spacing:0}
+.head p.line{margin:7px 0 0; font-size:13px; color:var(--ink-soft)}
+.guide{
+  margin:12px 0 0; padding:11px 13px; border-radius:14px; font-size:12.4px; line-height:1.65;
+  background:var(--cream2); border:1px solid var(--line); color:var(--ink-soft);
+  display:flex; gap:8px; align-items:flex-start;
+}
+.guide .g{font-size:14px; line-height:1.35; flex:none}
+.guide b{color:var(--ink); font-weight:700}
+
+.chips{display:flex; gap:7px; overflow-x:auto; padding:14px 20px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  appearance:none; font-size:12.2px; font-weight:700; color:var(--ink-soft); background:var(--paper);
+  border:1px solid var(--line-strong); border-radius:999px; padding:7px 12px; cursor:pointer;
+  min-height:38px; flex:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:.15s;
+}
+.chip .n{font-size:10.5px; font-weight:800; opacity:.5}
+.chip[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.chip[aria-pressed="true"] .n{opacity:.65}
+
+/* ---------- cards ---------- */
+.list{padding:14px 20px 0; display:grid; gap:12px}
+@media(min-width:620px){ .list{grid-template-columns:1fr 1fr} .wrap{max-width:760px} }
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+  box-shadow:var(--shadow); display:flex; flex-direction:column; position:relative;
+}
+.card .thumb{
+  position:relative; width:100%; aspect-ratio:16/9; background:var(--cream3); display:block;
+  border:0; padding:0; cursor:pointer; overflow:hidden;
+}
+.card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.card .thumb::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.14) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,.20) 100%);
+}
+.play{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2;
+  width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,.92);
+  display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.22); pointer-events:none;
+}
+.play::after{
+  content:""; width:0; height:0; margin-left:3px;
+  border-left:15px solid var(--sage-deep); border-top:9px solid transparent; border-bottom:9px solid transparent;
+}
+.dur{
+  position:absolute; right:8px; bottom:8px; z-index:2; background:rgba(24,20,16,.78); color:#fff;
+  font-size:11px; font-weight:700; padding:2px 7px; border-radius:7px; letter-spacing:.02em;
+}
+.fav{
+  position:absolute; right:8px; top:8px; z-index:3; width:36px; height:36px; border-radius:50%;
+  border:0; background:rgba(255,255,255,.9); color:var(--ink-mute); font-size:17px; line-height:1;
+  cursor:pointer; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.fav[aria-pressed="true"]{color:var(--heart); background:#fff}
+.seen{
+  position:absolute; left:8px; top:8px; z-index:2; background:rgba(255,255,255,.92); color:var(--sage-deep);
+  font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; display:none;
+}
+.seen.on{display:block}
+.card .body{padding:12px 14px 13px; display:flex; flex-direction:column; gap:5px; flex:1}
+.card .kbd, .card kbd{
+  align-self:flex-start; font:inherit; font-size:10.5px; font-weight:800; letter-spacing:.01em;
+  border-radius:7px; padding:2px 7px; margin-bottom:1px;
+}
+.card h3{margin:0; font-size:14.6px; font-weight:800; letter-spacing:-.025em; line-height:1.4}
+.card .chan{margin:0; font-size:11.4px; font-weight:700; color:var(--ink-mute); letter-spacing:0}
+.card .why{margin:2px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.58}
+.card .foot{display:flex; gap:6px; margin-top:auto; padding-top:9px}
+.mini{
+  appearance:none; border:1px solid var(--line-strong); background:var(--paper); border-radius:10px;
+  padding:8px 11px; font-size:12px; font-weight:700; color:var(--ink-soft); cursor:pointer; min-height:38px;
+  display:inline-flex; align-items:center; gap:5px;
+}
+.mini.primary{background:var(--sage-soft); border-color:rgba(111,143,108,.32); color:var(--sage-deep); margin-left:auto}
+.mini[aria-pressed="true"]{background:var(--sage-deep); border-color:var(--sage-deep); color:#fff}
+
+.empty{padding:52px 24px; text-align:center; color:var(--ink-mute); font-size:13px; line-height:1.8}
+.empty .big{font-size:28px; display:block; margin-bottom:8px}
+.empty b{color:var(--ink-soft)}
+
+.foot-note{
+  margin:26px 20px 0; padding:14px 15px; border-radius:14px; background:var(--cream2);
+  border:1px solid var(--line); font-size:11.6px; color:var(--ink-mute); line-height:1.7;
+}
+.foot-note b{color:var(--ink-soft); font-weight:700}
+.foot-note a{color:var(--sage-deep); font-weight:700; text-decoration:none; border-bottom:1px solid rgba(69,98,74,.3)}
+
+/* ---------- player sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:100; display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute; inset:0; background:rgba(38,30,22,.55); backdrop-filter:blur(2px); animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(22px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.panel{
+  position:absolute; left:0; right:0; bottom:0; max-height:94vh; overflow:auto;
+  background:var(--cream); border-radius:22px 22px 0 0; box-shadow:var(--shadow-lg);
+  animation:rise .24s ease; padding-bottom:calc(18px + env(safe-area-inset-bottom));
+}
+.panel .grab{width:40px; height:4px; border-radius:99px; background:var(--line-strong); margin:9px auto 0}
+.panel .phead{display:flex; gap:10px; align-items:flex-start; padding:12px 16px 0}
+.panel .phead .txt{flex:1; min-width:0}
+.panel .kicker{margin:0; font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--wood-deep)}
+.panel h2{margin:4px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.03em; line-height:1.4}
+.panel .meta{margin:5px 0 0; font-size:11.8px; color:var(--ink-mute); font-weight:600}
+.xbtn{
+  flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line-strong);
+  background:var(--paper); color:var(--ink-soft); font-size:16px; cursor:pointer; display:grid; place-items:center;
+}
+.player{
+  position:relative; margin:12px 0 0; width:100%; aspect-ratio:16/9; background:#141210; overflow:hidden;
+}
+.player iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.whybox{margin:12px 16px 0; font-size:13px; line-height:1.65; color:var(--ink-soft)}
+.whybox b{color:var(--ink); font-weight:700}
+.pacts{display:flex; gap:8px; margin:13px 16px 0; flex-wrap:wrap}
+.pact{
+  appearance:none; border:1px solid var(--line-strong); background:var(--paper); border-radius:12px;
+  padding:10px 13px; font-size:12.6px; font-weight:700; color:var(--ink-soft); cursor:pointer;
+  min-height:44px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+}
+.pact.main{background:var(--sage-deep); border-color:var(--sage-deep); color:#fff}
+.pact.on{background:var(--sage-soft); border-color:rgba(111,143,108,.35); color:var(--sage-deep)}
+.phint{margin:11px 16px 0; font-size:11.4px; color:var(--ink-mute); line-height:1.6}
+.phint b{color:var(--ink-soft)}
+.upnext{margin:14px 16px 0; border-top:1px solid var(--line); padding-top:12px}
+.upnext .lb{font-size:11px; font-weight:800; color:var(--ink-mute); letter-spacing:.04em; text-transform:uppercase}
+.upnext .row{display:flex; gap:10px; align-items:center; margin-top:10px; width:100%; border:0; background:transparent; padding:0; cursor:pointer; text-align:left}
+.upnext .row>span{display:flex; flex-direction:column; gap:2px; min-width:0}
+.upnext img{width:74px; height:42px; object-fit:cover; border-radius:8px; flex:none; background:var(--cream3)}
+.upnext .t{font-size:12.8px; font-weight:700; line-height:1.42; letter-spacing:-.02em}
+.upnext .c{font-size:11px; color:var(--ink-mute); font-weight:600; margin-top:2px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+  background:rgba(40,34,27,.94); color:#fff; font-size:12.6px; font-weight:700; padding:10px 16px;
+  border-radius:999px; z-index:200; opacity:0; pointer-events:none; transition:.24s; white-space:nowrap;
+  max-width:88vw; overflow:hidden; text-overflow:ellipsis;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">투아이 <span class="dot"></span> 6세 ~ 초등</p>
+    <h1>주제로 고르는 <b>영어영상</b></h1>
+    <p class="sub">파닉스 · 수개념 · 과학실험 · 스토리 · 리더스<br>공식 채널에서 확인한 영상만 담았어요.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="bar">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="제목 · 채널로 찾기 (예: 넘버블럭스, ORT)" autocomplete="off">
+      <button class="clr" id="clr" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+  <div class="saves" id="saves"></div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="주제"></nav>
+
+  <main>
+    <div class="head" id="head"></div>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+  </main>
+
+  <div class="foot-note">
+    <b>영상 <span id="footCount">70</span>편 · 2026-12-10 확인</b><br>
+    모든 영상은 유튜브 공식 채널의 것이고, 앱 안에서 바로 재생되는지(임베드 허용)를 하나씩 확인했어요. 재생이 안 되는 영상이 있으면 알려 주세요. 기록(즐겨찾기·최근 본·오늘 본)은 이 기기에만 저장돼요.
+  </div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="bd" id="sheetBd"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div class="phead">
+      <div class="txt">
+        <p class="kicker" id="sheetKicker">영상</p>
+        <h2 id="sheetTitle">—</h2>
+        <p class="meta" id="sheetMeta"></p>
+      </div>
+      <button class="xbtn" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="player" id="player"></div>
+    <p class="whybox" id="sheetWhy"></p>
+    <div class="pacts">
+      <button class="pact main" id="sheetDone">✓ 오늘 봤어요</button>
+      <button class="pact" id="sheetFav" aria-pressed="false">♡ 즐겨찾기</button>
+      <a class="pact" id="sheetOpen" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    </div>
+    <p class="phint" id="sheetHint">검게만 나오거나 재생이 안 되면 <b>유튜브에서 열기</b>를 눌러 주세요. 인스타 안에서 열었다면 <b>⋯ → 외부 브라우저로 열기</b>가 가장 확실해요.</p>
+    <div class="upnext" id="upnext" hidden></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"topics":[{"id":"phonics","emoji":"🔤","name":"파닉스","en":"Phonics","line":"글자와 소리를 잇고, 처음 단어를 스스로 읽어요","guide":"블렌딩 → CVC → 사이트워드 순서로 보면 가장 자연스러워요. 하루 1편이면 충분해요.","color":"#DE7A52","soft":"#FBE9E1"},{"id":"math","emoji":"🔢","name":"수개념","en":"Math","line":"수 세기부터 덧셈·곱셈·분수·도형까지","guide":"개념 영상(스크래치 가든)으로 원리를 잡고, 넘버블럭스로 눈에 익히면 잘 붙어요.","color":"#4F7FC4","soft":"#E5EEF9"},{"id":"science","emoji":"🔬","name":"과학실험","en":"Science","line":"'왜?' 질문에 답하는 실험·우주·자연","guide":"본 뒤에 집에 있는 재료로 한 번 따라 해 보면 가장 오래 남아요. 불·칼은 꼭 어른과 함께!","color":"#4E9377","soft":"#E3F1EA"},{"id":"story","emoji":"📖","name":"스토리","en":"Story","line":"저자극 애니메이션과 배우의 그림책 낭독","guide":"잠자리 전이나 흘려듣기에는 Little Bear·Puffin Rock을, 집중해서 볼 때는 Magic School Bus를 추천해요.","color":"#A971B3","soft":"#F3E8F5"},{"id":"readers","emoji":"📚","name":"리더스","en":"Readers","line":"ORT·레이디버드·비기너북 낭독으로 혼자 읽기","guide":"ORT Stage 4~5 → 챕터북 순서로 올라가면 돼요. 책을 먼저 읽고 영상으로 확인하면 더 좋아요.","color":"#BE9439","soft":"#F8EED6"}],"tags":{"phonics":["블렌딩","CVC","사이트워드","이중자음","음가","워드패밀리","장모음","음절","풀에피소드"],"math":["곱셈","분수","도형","패턴","사고력","덧셈·뺄셈","수감각","구구단","곱셈개념"],"science":["실험","식물","우주","지구","동물","날씨"],"story":["저자극","흘려듣기","일상","과학스토리","낭독"],"readers":["ORT","파닉스리더스","시즌","챕터북","리더스","비기너북"]},"videos":[{"vid":"IoTuCwD3dcU","topic":"phonics","label":"2글자 시작 블렌드 (bl, cl, dr…)","chan":"Alphablocks","kname":"알파블록스","real":"2 Letter Start Blends | Consonant Clusters | Learn to Read and Spell | Alphablocks","why":"자음 두 개가 붙어 소리가 섞이는 원리를 블록 애니메이션으로 보여 줘요.","tag":"블렌딩","dur":"5:33","order":0},{"vid":"LwFs4gZCgs4","topic":"phonics","label":"S와 만나는 블렌드 (st, sl, sp, sk, sn)","chan":"Alphablocks","kname":"알파블록스","real":"ST SL SP SK SN | Alphablock S and the Marvelous Letter Blends! | Phonics for Kids","why":"S가 앞에 올 때 소리가 어떻게 변하는지 15분 동안 반복해요.","tag":"블렌딩","dur":"15:04","order":1},{"vid":"KLsYZwx235Y","topic":"phonics","label":"2글자 끝 블렌드 (-nd, -st, -mp…)","chan":"Alphablocks","kname":"알파블록스","real":"2 Letter Ends Blends | Consonant Clusters | Learn to Read and Spell | Alphablocks","why":"단어 끝에서 자음이 겹칠 때 읽는 법을 짧게 짚어 줘요.","tag":"블렌딩","dur":"8:02","order":2},{"vid":"Y7ClQc_4Txg","topic":"phonics","label":"CVC 단어 읽기 (cat, dog, sun)","chan":"Alphablocks","kname":"알파블록스","real":"CVC Words | Learn to Read | @officialalphablocks","why":"자음-모음-자음 세 글자 단어를 스스로 읽기 시작할 때 딱이에요.","tag":"CVC","dur":"16:21","order":3},{"vid":"BQyd1Hkrb3E","topic":"phonics","label":"Tricky Words 사이트워드","chan":"Alphablocks","kname":"알파블록스","real":"Tricky Words | Learn to Read Sight Words | @officialalphablocks ​","why":"소리 규칙으로 안 읽히는 단어를 눈으로 익히는 sight words 편이에요.","tag":"사이트워드","dur":"5:36","order":4},{"vid":"YjQFOACQdms","topic":"phonics","label":"SH · CH · TH 레터팀","chan":"Alphablocks","kname":"알파블록스","real":"📖 SH CH and TH- Letter Teams with Alphablock H 📖 | Learn to Read and Spell | Alphablocks","why":"이중자음 세 가지를 한 번에 정리하기 좋은 34분 모음이에요.","tag":"이중자음","dur":"34:21","order":5},{"vid":"3BB6Xx6Pw6o","topic":"phonics","label":"Digraphs Top 10 (이중자음 10개)","chan":"Scratch Garden","kname":"스크래치가든","real":"Digraphs! | Top Ten English Digraphs | Phonics are Fun!","why":"sh, ch, th, wh, ph, ck 등 이중자음을 노래로 한 번에 훑어요.","tag":"이중자음","dur":"23:51","order":6},{"vid":"UO71n6TLBMw","topic":"phonics","label":"Sight Words Part 1","chan":"Scratch Garden","kname":"스크래치가든","real":"Sight Words Part 1 | Reading Practice Video | Scratch Garden","why":"가장 자주 나오는 사이트워드를 천천히 읽어 주는 영상이에요.","tag":"사이트워드","dur":"7:30","order":7},{"vid":"K8Dh_cubb-4","topic":"phonics","label":"Blendable Letter Sounds (UFLI)","chan":"Jack Hartmann","kname":"잭하트만","real":"Blendable Letter Sounds | UFLI |Jack Hartmann","why":"미국 UFLI 파닉스 커리큘럼 순서대로 음가를 또박또박 들려줘요.","tag":"음가","dur":"4:55","order":8},{"vid":"DkUunCjP3Hs","topic":"phonics","label":"Word Family -at","chan":"Jack Hartmann","kname":"잭하트만","real":"Word Family -at | Phonics Song for Kids | Jack Hartmann","why":"-at 가족(cat, bat, hat)으로 단모음 a를 익혀요.","tag":"워드패밀리","dur":"3:34","order":9},{"vid":"c3oA4wfUBak","topic":"phonics","label":"Magic E 규칙","chan":"Nessy","kname":"네시","real":"Nessy Reading Strategy | Magic E | Learn to Read","why":"e가 붙으면 모음 소리가 길어지는 규칙을 1분 반으로 설명해요.","tag":"장모음","dur":"1:35","order":10},{"vid":"8NYeMoz9pjI","topic":"phonics","label":"음절 나누기 6가지 규칙","chan":"Nessy","kname":"네시","real":"Syllable Division | Learn the six rules of syllables | Chunking words | Learn to Read","why":"긴 단어를 끊어 읽는 방법이라 초등 읽기 확장에 좋아요.","tag":"음절","dur":"10:29","order":11},{"vid":"-sKHnTHfwiM","topic":"phonics","label":"Super Why! The Gingerbread Boy (풀에피소드)","chan":"PBS KIDS","kname":"슈퍼와이 아서","real":"SUPER WHY! FULL EPISODE | The Gingerbread Boy | PBS KIDS","why":"동화 속에서 글자와 소리를 찾아내는 방식이라 파닉스 복습이 놀이처럼 돼요.","tag":"풀에피소드","dur":"25:31","order":12},{"vid":"mcpyG20kyno","topic":"phonics","label":"Letter Blending Song (CVC)","chan":"ABCmouse","kname":"에이비씨마우스","real":"Letter Blending Song for Kids 🎶 | 📚 Learn to Read CVC Words | Phonics with ABCmouse 📚","why":"짧은 단어를 소리로 합치는 연습을 노래로 반복해요.","tag":"블렌딩","dur":"4:12","order":13},{"vid":"BXb-cQa0-Wo","topic":"math","label":"Times Tables 전체 레벨 (곱셈 모음)","chan":"Numberblocks","kname":"넘버블럭스","real":"Times Tables - Multiplication for Kids Compilation - All Levels | Maths for Kids | Numberblocks","why":"구구단을 블록 쌓기로 보여 주는 27분 모음이에요.","tag":"곱셈","dur":"26:52","order":0},{"vid":"8BYvZlBtIWw","topic":"math","label":"Multiplication Magic 30분","chan":"Numberblocks","kname":"넘버블럭스","real":"Multiplication magic | 30 Minutes of Multiplication | Maths for Kids | @Numberblocks","why":"곱셈 개념을 여러 에피소드로 이어서 볼 수 있어요.","tag":"곱셈","dur":"31:20","order":1},{"vid":"lFJt6dEynaY","topic":"math","label":"Mulitplication for Juniors","chan":"Numberblocks","kname":"넘버블럭스","real":"Mulitplication for Juniors | Learn to Count for Kids | Number Cartoon | Numberblocks","why":"초등 저학년 눈높이의 곱셈 에피소드 모음이에요.","tag":"곱셈","dur":"45:04","order":2},{"vid":"-HlZpSnEZuA","topic":"math","label":"분수는 케이크 한 조각 (S8 E24)","chan":"Numberblocks","kname":"넘버블럭스","real":"Fractions Are a Piece of Cake | Brand NEW Series 8 E24 Clip | Numberblocks #shorts","why":"분수를 처음 만날 때 2분으로 감을 잡기 좋아요.","tag":"분수","dur":"1:54","order":3},{"vid":"__OFFA-wRdY","topic":"math","label":"Shape Party (S6 E6)","chan":"Numberblocks","kname":"넘버블럭스","real":"🟨🔺 Shape Party | Full Episode - S6 E6 ⭐ | Learn to Count | @Numberblocks","why":"도형이 모여 새 모양이 되는 과정을 한 편으로 보여 줘요.","tag":"도형","dur":"4:45","order":4},{"vid":"v5U0XJdVw_4","topic":"math","label":"The Pattern of Patterns (S6 E15)","chan":"Numberblocks","kname":"넘버블럭스","real":"🔴🟡🔴 The Pattern of patterns |  Full Episode - S6 E15 ⭐| Learn to Count | @Numberblocks​","why":"규칙 찾기·패턴 만들기를 좋아하는 아이라면 꼭 봐요.","tag":"패턴","dur":"4:45","order":5},{"vid":"cWQ5qSSyqX0","topic":"math","label":"2D와 3D 도형 비교","chan":"Numberblocks","kname":"넘버블럭스","real":"2d and 3d Numberblocks Compared! | Learn shapes & learn to count |@Numberblocks","why":"평면 도형과 입체 도형의 차이를 블록으로 비교해 줘요.","tag":"도형","dur":"27:42","order":6},{"vid":"w8xps5krn40","topic":"math","label":"Numberjacks Out Of Order (S1 E12)","chan":"Numberjacks","kname":"넘버잭스","real":"Out Of Order | Season 1, Episode 12 | Numberjacks FULL Episode","why":"수 감각·문제 해결을 이야기로 풀어내는 영국 BBC 수학 애니메이션이에요.","tag":"사고력","dur":"14:05","order":7},{"vid":"cRu35IBjTH0","topic":"math","label":"Numberjacks Going Wrong, Going Long (S1 E2)","chan":"Numberjacks","kname":"넘버잭스","real":"Going Wrong, Going Long! 🔢 Numberjacks | S1 EP 2 | 4K Full Episode!","why":"길이·순서 개념을 미션 형식으로 익혀요.","tag":"사고력","dur":"13:48","order":8},{"vid":"362JVVvgYPE","topic":"math","label":"Fractions! Mini Math Movies","chan":"Scratch Garden","kname":"스크래치가든","real":"Fractions! | Mini Math Movies | Scratch Garden","why":"분수를 그림으로 차근차근 설명하는 6분 영상이에요.","tag":"분수","dur":"6:42","order":9},{"vid":"7J1OkxuyLD0","topic":"math","label":"Adding & Subtracting!","chan":"Scratch Garden","kname":"스크래치가든","real":"Adding & Subtracting! | Mini Math Movies | Scratch Garden","why":"덧셈·뺄셈 부호와 원리를 한 번에 정리해요.","tag":"덧셈·뺄셈","dur":"7:27","order":10},{"vid":"G05AgnEGmgw","topic":"math","label":"Composing & Decomposing Numbers","chan":"Scratch Garden","kname":"스크래치가든","real":"Composing Numbers & Decomposing Numbers! | Mini Math Movies | Scratch Garden","why":"수를 가르고 모으는 감각이 곱셈·분수의 기초가 돼요.","tag":"수감각","dur":"7:49","order":11},{"vid":"154VoUQbgvc","topic":"math","label":"9단 곱셈 노래","chan":"Numberock","kname":"넘버록","real":"9 Times Tables Song | Skip Counting by 9 With Multiplication","why":"구구단은 노래로 외우면 오래 남아요. 3분이면 끝나요.","tag":"구구단","dur":"3:09","order":12},{"vid":"dPksJHBZs4Q","topic":"math","label":"What is Multiplication?","chan":"Rock 'N Learn","kname":"락앤런","real":"What is Multiplication? | Multiplication Concepts for Kids | Rock 'N Learn","why":"곱셈이 '더하기의 묶음'이라는 걸 말로 설명해 줘요.","tag":"곱셈개념","dur":"10:54","order":13},{"vid":"1Q_4HXewiS0","topic":"science","label":"집에서 하는 과학실험 4가지","chan":"SciShow Kids","kname":"사이언스키즈","real":"4 Amazing Science Experiments for a Day Inside | Compilation | SciShow Kids","why":"집에 있는 재료로 바로 따라 할 수 있는 실험 모음이에요.","tag":"실험","dur":"17:09","order":0},{"vid":"wfnsRi8Jgdw","topic":"science","label":"코끼리 치약 실험","chan":"SciShow Kids","kname":"사이언스키즈","real":"The Great Elephant Toothpaste Experiment! | Summer Experiments | SciShow Kids","why":"거품이 폭발하듯 올라오는 반응을 원리와 함께 보여 줘요.","tag":"실험","dur":"6:24","order":1},{"vid":"a-SPYPAedCA","topic":"science","label":"터지지 않는 비눗방울","chan":"SciShow Kids","kname":"사이언스키즈","real":"Unpoppable Bubbles! | Summer Experiments | SciShow Kids","why":"표면장력 이야기를 4분으로 쉽게 풀어요.","tag":"실험","dur":"4:16","order":2},{"vid":"KIug9Foou3s","topic":"science","label":"색이 변하는 셀러리 실험","chan":"SciShow Kids","kname":"사이언스키즈","real":"The Color-Changing Celery Experiment!","why":"식물이 물을 빨아올리는 과정을 눈으로 볼 수 있어요.","tag":"식물","dur":"4:13","order":3},{"vid":"jyYrHQvvqy8","topic":"science","label":"락캔디 만들기","chan":"SciShow Kids","kname":"사이언스키즈","real":"Make Your Own Rock Candy! | The Science of Cooking! | SciShow Kids","why":"결정이 자라는 과정을 며칠 관찰하는 프로젝트로 좋아요.","tag":"실험","dur":"4:47","order":4},{"vid":"_QwaUmDbnGg","topic":"science","label":"우주 탐험 (천문학 입문)","chan":"SciShow Kids","kname":"사이언스키즈","real":"Let's Explore Space! | Astronomy for Kids","why":"행성·달·별을 한 편으로 훑는 우주 입문 영상이에요.","tag":"우주","dur":"19:33","order":5},{"vid":"Lti6a_YYQl0","topic":"science","label":"로켓은 어떻게 날까?","chan":"SciShow Kids","kname":"사이언스키즈","real":"How Do Rockets Fly?  | Let's Explore Mars! | SciShow Kids","why":"화성 탐사와 로켓 원리를 함께 설명해요.","tag":"우주","dur":"5:00","order":6},{"vid":"s2Jud7F478I","topic":"science","label":"Walking Water 실험","chan":"Science Buddies","kname":"사이언스버디스","real":"Walking Water Experiment | STEM Activity","why":"물이 종이를 타고 이동하는 과정을 2분으로 보여 줘요.","tag":"실험","dur":"1:39","order":7},{"vid":"ff8EjjW1_2o","topic":"science","label":"베이킹소다 로켓","chan":"Science Buddies","kname":"사이언스버디스","real":"Baking Soda and Vinegar Rockets | Science Project","why":"집에서 할 수 있는 화학 반응 실험이에요.","tag":"실험","dur":"4:03","order":8},{"vid":"MpffBb_oST0","topic":"science","label":"비닐봉지로 아이스크림 만들기","chan":"Emily Calandrelli","kname":"에밀리 원더랩","real":"Make Ice Cream in a Bag!","why":"에밀리 원더랩 진행자가 직접 하는 먹을 수 있는 실험이에요.","tag":"실험","dur":"5:55","order":9},{"vid":"TCK7OSgFaOM","topic":"science","label":"케첩 잠수부","chan":"Emily Calandrelli","kname":"에밀리 원더랩","real":"Ketchup Scuba Diver!","why":"밀도와 부력 원리를 장난감처럼 보여 줘요.","tag":"실험","dur":"5:00","order":10},{"vid":"lAmqsMQG3RM","topic":"science","label":"화산은 왜 폭발할까 (Dr. Binocs)","chan":"Peekaboo Kidz","kname":"피카부키즈 닥터비녹스","real":"Volcano | The Dr. Binocs Show | Learn Videos For Kids","why":"화산 구조를 그림으로 설명하는 3분 영상이에요.","tag":"지구","dur":"2:51","order":11},{"vid":"ZjOmLfE-O6I","topic":"science","label":"Earth 101 (지구 한 바퀴)","chan":"Peekaboo Kidz","kname":"피카부키즈 닥터비녹스","real":"Earth 101 | Our Planet | The Dr Binocs Show | Peekaboo Kidz","why":"지구의 대기·바다·계절을 6분에 정리해요.","tag":"지구","dur":"5:53","order":12},{"vid":"J20eXhZTHEo","topic":"science","label":"치타 (Amazing Animals)","chan":"Nat Geo Kids","kname":"내셔널지오그래픽 키즈","real":"Cheetah | Amazing Animals | Nat Geo Kids","why":"동물 한 종을 짧게 깊이 보는 내셔널지오그래픽 키즈 시리즈예요.","tag":"동물","dur":"1:47","order":13},{"vid":"7b2RwBYaLAU","topic":"science","label":"토네이도는 어떻게 생길까 (StoryBots 풀에피소드)","chan":"Netflix Jr.","kname":"넷플릭스 주니어 스토리봇","real":"How Do Tornadoes Form? 🌪️ FULL EPISODE | StoryBots: Answer Time | Netflix Jr","why":"'왜?' 질문에 스토리로 답하는 19분 풀에피소드예요.","tag":"날씨","dur":"19:12","order":14},{"vid":"zE2ifkoC6hc","topic":"story","label":"Little Bear — Gingerbread Cookies / Marbles / The Garden War","chan":"Little Bear","kname":"리틀베어","real":"Little Bear | Gingerbread Cookies / Marbles / The Garden War - Ep. 35","why":"잔잔한 목소리와 느린 전개로 유명한 클래식 시리즈예요.","tag":"저자극","dur":"24:10","order":0},{"vid":"GIJUJhkho34","topic":"story","label":"Little Bear — Pillow Hill / Diva Hen","chan":"Little Bear","kname":"리틀베어","real":"Little Bear | Pillow Hill / Diva Hen / Father Bear's Little Helper - Ep. 40","why":"자기 전 한 편 틀어 두기 좋은 24분 에피소드예요.","tag":"저자극","dur":"24:12","order":1},{"vid":"0dhQIS9wPvA","topic":"story","label":"Puffin Rock — 오우나와 바바의 모험 21분","chan":"CBeebies","kname":"씨비비즈 퍼핀락","real":"21 mins of fun with Oona, Baba & Friends! | Puffin Rock | CBeebies","why":"아일랜드 바닷가 섬마을 이야기로 배경음악이 잔잔해요.","tag":"저자극","dur":"21:43","order":2},{"vid":"W42laLTF8QM","topic":"story","label":"Puffin Rock — 30분 어드벤처 모음","chan":"Netflix Jr.","kname":"넷플릭스 주니어 스토리봇","real":"30 Minutes of Oona ADVENTURES with Friends! 🐧💫❄️ | Puffin Rock | Netflix Jr","why":"짧은 에피소드가 이어져서 흘려듣기로 좋아요.","tag":"흘려듣기","dur":"31:04","order":3},{"vid":"12hUGIRrK2w","topic":"story","label":"Arthur — Arthur's First Sleepover / New Year's Eve","chan":"PBS KIDS","kname":"슈퍼와이 아서","real":"Arthur FULL EPISODE | Arthur's First Sleepover / Arthur's New Year's Eve (ASL) | PBS KIDS","why":"초등 저학년 교실·친구 이야기라 회화 표현이 자연스러워요.","tag":"일상","dur":"26:59","order":4},{"vid":"ZwO5_ZnqXxY","topic":"story","label":"Arthur — Arthur's Numbers Nightmare","chan":"PBS KIDS","kname":"슈퍼와이 아서","real":"Arthur FULL EPISODE | Arthur's Numbers Nightmare | PBS KIDS","why":"수학 시험을 앞둔 아서 이야기로 15분 짧은 편이에요.","tag":"일상","dur":"15:13","order":5},{"vid":"Xn-oLJ_XtkE","topic":"story","label":"Magic School Bus — Dinosaurs (The Busasaurus)","chan":"The Magic School Bus","kname":"매직스쿨버스","real":"Dinosaurs | The Busasaurus | Full Episode | The Magic School Bus","why":"과학 상식을 이야기로 배우는 대표 시리즈예요.","tag":"과학스토리","dur":"24:56","order":6},{"vid":"_A34tQIrATs","topic":"story","label":"Magic School Bus — Makes a Rainbow","chan":"The Magic School Bus","kname":"매직스쿨버스","real":"Makes a Rainbow | The Science of Light and Color | Full Episode | The Magic School Bus","why":"빛과 색의 원리를 버스 안 모험으로 풀어요.","tag":"과학스토리","dur":"24:56","order":7},{"vid":"qg6KK0iv9QI","topic":"story","label":"Room on the Broom (Kate Winslet 낭독)","chan":"Storyline Online","kname":"스토리라인온라인","real":"'Room on the Broom' read by Kate Winslet","why":"배우가 직접 읽어 주는 고품질 그림책 낭독이에요.","tag":"낭독","dur":"7:12","order":8},{"vid":"yt_GmmOx06Y","topic":"story","label":"The Most Magnificent Thing (Olivia Munn 낭독)","chan":"Storyline Online","kname":"스토리라인온라인","real":"'The Most Magnificent Thing' read by Olivia Munn","why":"실패해도 다시 해 보는 이야기로 정서에도 좋아요.","tag":"낭독","dur":"8:08","order":9},{"vid":"scXOlYfc7oo","topic":"story","label":"Tad the Frog! (Vooks)","chan":"Vooks - Stories and Read Alouds for Kids","kname":"","real":"Tad the Frog! | Read Aloud Kids Book | Vooks Narrated Storybooks","why":"글자가 짚어지며 읽어 주는 애니메이션 그림책이에요.","tag":"낭독","dur":"13:50","order":10},{"vid":"RW-J_CUWAVc","topic":"story","label":"The Day the Crayons Quit","chan":"Brightly Storytime","kname":"브라이틀리 그림책 낭독","real":"🖍 THE DAY THE CRAYONS QUIT - Read Aloud Picture Book | Brightly Storytime","why":"초등 저학년이 가장 좋아하는 그림책 낭독 중 하나예요.","tag":"낭독","dur":"9:47","order":11},{"vid":"0JxzhxrnPGU","topic":"story","label":"Puffin Rock — 오우나와 친구들 14분","chan":"Netflix Jr.","kname":"넷플릭스 주니어 스토리봇","real":"Adventures with Oona, Baba, & Friends! 🐧 🌈 Puffin Rock | Netflix Jr","why":"짧게 한 편 보기 좋은 14분 에피소드예요.","tag":"저자극","dur":"14:07","order":12},{"vid":"alwvNtVIdOc","topic":"readers","label":"ORT Stage 5 — The Strange Old House","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: The Strange Old House | Oxford Owl","why":"옥스포드 리딩트리 스테이지 5 낭독이에요. 문장이 길어지기 시작할 때 좋아요.","tag":"ORT","dur":"10:38","order":0},{"vid":"8GFDBQPjZQM","topic":"readers","label":"ORT Stage 4 — The Bigfoot Mystery","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: The Bigfoot Mystery | Oxford Owl","why":"Biff, Chip & Kipper 시리즈로 아이들이 가장 익숙한 캐릭터예요.","tag":"ORT","dur":"6:22","order":1},{"vid":"UsuOibyhgXM","topic":"readers","label":"ORT Traditional Tales — The Big Carrot","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: The Big Carrot | Oxford Owl","why":"전래동화를 쉬운 영어로 각색한 리더스예요.","tag":"ORT","dur":"5:40","order":2},{"vid":"Se2pbMyLfO8","topic":"readers","label":"ORT Traditional Tales — Chicken Licken","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: Chicken Licken | Oxford Owl","why":"반복 문장이 많아 따라 읽기 좋아요.","tag":"ORT","dur":"4:17","order":3},{"vid":"rQHHUhL86fI","topic":"readers","label":"Songbirds — Mum Bug's Bag","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: Mum Bug's Bag by Julia Donaldson | Oxford Owl","why":"줄리아 도널드슨이 만든 파닉스 리더스로 2분이면 읽어요.","tag":"파닉스리더스","dur":"1:59","order":4},{"vid":"gI1Wjl_QXCI","topic":"readers","label":"Winnie and Wilbur Meet Santa (12월)","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: Winnie and Wilbur Meet Santa | Oxford Owl","why":"12월에 딱 맞는 크리스마스 리더스 낭독이에요.","tag":"시즌","dur":"7:12","order":5},{"vid":"LfoA_rr5Eto","topic":"readers","label":"ORT Chapter Books — The Sand Witch","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: The Sand Witch | Oxford Owl","why":"리더스에서 챕터북으로 넘어가는 첫 단계예요.","tag":"챕터북","dur":"14:02","order":6},{"vid":"N8SlZmt95Ak","topic":"readers","label":"ORT Chapter Books — Yummy Scrummy","chan":"Oxford Owl","kname":"옥스포드 리딩트리","real":"Story time: Yummy Scrummy | Oxford Owl","why":"챕터북 낭독을 21분 들으며 긴 글 듣기에 익숙해져요.","tag":"챕터북","dur":"21:39","order":7},{"vid":"lrXmisP9XIc","topic":"readers","label":"Winnie-the-Pooh Chapter 1 낭독","chan":"Brightly Storytime","kname":"브라이틀리 그림책 낭독","real":"🍯 WINNIE-THE-POOH | Read Aloud Book Chapter 1 | Brightly Storytime","why":"초기 챕터북의 대표작을 17분에 한 챕터씩 들어요.","tag":"챕터북","dur":"17:24","order":8},{"vid":"LWwGvmoqYY0","topic":"readers","label":"Ladybird Readers — The Magic Porridge Pot","chan":"Ladybird Readers","kname":"레이디버드 리더스","real":"The Magic Porridge Pot. Ladybird","why":"레이디버드 리더스 Level 1 수준의 전래동화예요.","tag":"리더스","dur":"6:22","order":9},{"vid":"jwGZmhFTWCE","topic":"readers","label":"Ladybird Readers — Goldilocks and the Three Bears","chan":"Ladybird Readers","kname":"레이디버드 리더스","real":"Goldilocks and the Three Bears. Ladybird.","why":"아이가 이미 아는 이야기라 영어로 들어도 내용을 놓치지 않아요.","tag":"리더스","dur":"6:57","order":10},{"vid":"4xbgmrvVGHE","topic":"readers","label":"Green Eggs and Ham (Beginner Book)","chan":"Dr. Seuss","kname":"닥터수스","real":"@DrSeuss - 🐷🍳 Green Eggs and Ham 🍳🐷 (Dr. Seuss Beginner Book Video) | Cartoons For Kids","why":"닥터수스 공식 채널의 비기너북 낭독이에요.","tag":"비기너북","dur":"6:29","order":11},{"vid":"erNIAPzJVds","topic":"readers","label":"I Can Read with My Eyes Shut!","chan":"Dr. Seuss","kname":"닥터수스","real":"@DrSeuss - I Can Read with My Eyes Shut! (Dr. Seuss Beginner Book Video)","why":"I Can Read 계열 비기너북을 공식 채널에서 바로 볼 수 있어요.","tag":"비기너북","dur":"5:11","order":12},{"vid":"yo2z9WOvQDU","topic":"readers","label":"Usborne — The Bug Who Wanted a Hug","chan":"Usborne","kname":"어스본","real":"Storytime: The Bug Who Wanted a Hug 🪲 | Animated Children's Story | Read Aloud","why":"어스본 공식 채널의 짧은 파닉스 그림책 낭독이에요.","tag":"리더스","dur":"5:02","order":13}],"topicKeys":{"phonics":"파닉스 알파벳 소리 읽기 사이트워드","math":"수학 숫자 연산 구구단 수개념","science":"과학 실험 우주 자연 동물","story":"동화 이야기 애니메이션 낭독 그림책","readers":"리더스 원서 책 낭독 챕터북"},"stats":{"videos":70,"checked":70,"excluded":0,"minutes":846,"updated":"2026-12-10","perTopic":{"phonics":14,"math":14,"science":15,"story":13,"readers":14}}};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = new Map(DATA.topics.map(t => [t.id, t]));
+const V = new Map(DATA.videos.map(v => [v.vid, v]));
+const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+const readLS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } };
+const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+
+let favs = readLS('kep:favs', []);
+let recent = readLS('kep:recent', []);
+let done = readLS('kep:done', {});
+let state = { topic: DATA.topics[0].id, tag: 'ALL', q: '', view: 'topic' };
+
+const isDone = vid => Array.isArray(done[todayKey()]) && done[todayKey()].includes(vid);
+const doneToday = () => (done[todayKey()] || []).length;
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1700);
+}
+
+/* ---------- stats ---------- */
+$('#stats').innerHTML = [
+  ['영상', DATA.stats.videos + '편'],
+  ['주제', DATA.topics.length + '가지'],
+  ['총', DATA.stats.minutes + '분'],
+  ['확인', DATA.stats.updated],
+].map(([k, v]) => '<span class="stat">' + k + ' <b>' + esc(v) + '</b></span>').join('');
+
+/* ---------- saves row ---------- */
+function renderSaves(){
+  const rows = [
+    ['fav', '❤️ 즐겨찾기', favs.length],
+    ['recent', '🕘 최근 본', recent.length],
+    ['done', '✅ 오늘 본', doneToday()],
+  ];
+  $('#saves').innerHTML = rows.map(([id, label, n]) =>
+    '<button class="save" data-view="' + id + '" aria-pressed="' + (state.view === id) + '">' + label + ' <b>' + n + '</b></button>'
+  ).join('');
+  $('#saves').querySelectorAll('.save').forEach(b => b.onclick = () => {
+    const v = b.dataset.view;
+    state.view = state.view === v ? 'topic' : v;
+    state.q = ''; $('#q').value = ''; $('#clr').classList.remove('on');
+    render();
+  });
+}
+
+/* ---------- tabs ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML = DATA.topics.map(t =>
+    '<button class="tab" role="tab" data-topic="' + t.id + '" aria-selected="' + (!state.q && state.view === 'topic' && state.topic === t.id) + '">' +
+      '<span class="em">' + t.emoji + '</span><span>' + esc(t.name) + '</span>' +
+      '<span class="n">' + (DATA.stats.perTopic[t.id] || 0) + '편</span>' +
+    '</button>'
+  ).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    state.topic = b.dataset.topic; state.tag = 'ALL'; state.view = 'topic'; state.q = '';
+    $('#q').value = ''; $('#clr').classList.remove('on');
+    render(); window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+}
+
+/* ---------- filtered list ---------- */
+function currentList(){
+  if (state.view === 'fav') return favs.map(vid => V.get(vid)).filter(Boolean);
+  if (state.view === 'recent') return recent.map(x => V.get(x.vid || x)).filter(Boolean);
+  if (state.view === 'done') return (done[todayKey()] || []).map(vid => V.get(vid)).filter(Boolean);
+  let arr = DATA.videos.filter(v => v.topic === state.topic);
+  if (state.tag !== 'ALL') arr = arr.filter(v => v.tag === state.tag);
+  return arr;
+}
+
+function matches(v, q){
+  if (!q) return true;
+  const t = T.get(v.topic);
+  const hay = [v.label, v.chan, v.kname, v.tag, v.real, t.name, t.en, DATA.topicKeys[v.topic] || ''].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+
+/* ---------- head / chips ---------- */
+function renderHead(list){
+  if (state.q){
+    $('#head').innerHTML = '<h2>🔎 검색 결과 <span class="cnt">' + list.length + '편</span></h2>' +
+      '<p class="line">“' + esc(state.q) + '” — 제목·채널·주제에서 찾았어요.</p>';
+    $('#chips').innerHTML = ''; $('#chips').style.display = 'none';
+    return;
+  }
+  $('#chips').style.display = '';
+  if (state.view !== 'topic'){
+    const m = {
+      fav: ['❤️ 즐겨찾기', '마음에 든 영상을 모아 두는 곳이에요. 하트를 다시 누르면 빠져요.'],
+      recent: ['🕘 최근 본 영상', '이 기기에서 마지막으로 튼 영상부터 보여 줘요.'],
+      done: ['✅ 오늘 본 영상', '오늘 체크한 영상만 모았어요. 내일이 되면 새로 시작해요.'],
+    }[state.view];
+    $('#head').innerHTML = '<h2>' + m[0] + '<span class="cnt">' + list.length + '편</span></h2><p class="line">' + m[1] + '</p>';
+    $('#chips').innerHTML = '';
+    if (state.view === 'done' && list.length){
+      $('#chips').innerHTML = '<button class="chip" id="resetDone">오늘 기록 지우기</button>';
+    }
+    return;
+  }
+  const t = T.get(state.topic);
+  const total = DATA.stats.perTopic[t.id] || 0;
+  $('#head').innerHTML =
+    '<h2><span class="em">' + t.emoji + '</span>' + esc(t.name) + '<span class="cnt">' + total + '편</span></h2>' +
+    '<p class="line">' + esc(t.line) + '</p>' +
+    '<div class="guide"><span class="g">💡</span><span>' + esc(t.guide) + '</span></div>';
+  const tags = DATA.tags[t.id] || [];
+  $('#chips').innerHTML = '<button class="chip" data-tag="ALL" aria-pressed="' + (state.tag === 'ALL') + '">전체 <span class="n">' + total + '</span></button>' +
+    tags.map(tag => {
+      const n = DATA.videos.filter(v => v.topic === t.id && v.tag === tag).length;
+      return '<button class="chip" data-tag="' + esc(tag) + '" aria-pressed="' + (state.tag === tag) + '">' + esc(tag) + ' <span class="n">' + n + '</span></button>';
+    }).join('');
+  $('#chips').querySelectorAll('.chip[data-tag]').forEach(b => b.onclick = () => {
+    state.tag = b.dataset.tag; render();
+  });
+}
+
+/* ---------- cards ---------- */
+function cardHTML(v){
+  const t = T.get(v.topic);
+  const fav = favs.includes(v.vid);
+  return '<article class="card" data-vid="' + v.vid + '">' +
+    '<button class="thumb" data-open="' + v.vid + '" aria-label="' + esc(v.label) + ' 재생">' +
+      '<img loading="lazy" src="https://i.ytimg.com/vi/' + v.vid + '/mqdefault.jpg" alt="" width="320" height="180">' +
+      '<span class="play"></span>' +
+      (v.dur ? '<span class="dur">' + esc(v.dur) + '</span>' : '') +
+      '<span class="seen' + (isDone(v.vid) ? ' on' : '') + '">✓ 오늘 봄</span>' +
+    '</button>' +
+    '<button class="fav" data-fav="' + v.vid + '" aria-pressed="' + fav + '" aria-label="즐겨찾기">' + (fav ? '❤️' : '♡') + '</button>' +
+    '<div class="body">' +
+      '<span class="chip-tag kbd" style="background:' + t.soft + ';color:' + t.color + '">' + esc(t.emoji + ' ' + v.tag) + '</span>' +
+      '<h3>' + esc(v.label) + '</h3>' +
+      '<p class="chan">' + esc(v.chan) + (v.kname ? ' · ' + esc(v.kname) : '') + '</p>' +
+      '<p class="why">' + esc(v.why) + '</p>' +
+      '<div class="foot">' +
+        '<button class="mini" data-open="' + v.vid + '">▶ 보기</button>' +
+        '<button class="mini primary" data-done="' + v.vid + '" aria-pressed="' + isDone(v.vid) + '">' + (isDone(v.vid) ? '✓ 오늘 봤어요' : '✓ 봤어요') + '</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderTabs(); renderSaves();
+  let list = currentList();
+  if (state.q) list = DATA.videos.filter(v => matches(v, state.q));
+  if (state.view === 'topic' && state.q) {
+    // 검색은 전체 주제에서
+  }
+  renderHead(list);
+  if (!list.length){
+    const msg = state.view === 'fav' ? ['🤍', '<b>아직 즐겨찾기가 없어요.</b><br>카드의 하트를 눌러 담아 보세요.']
+      : state.view === 'recent' ? ['🕘', '<b>아직 튼 영상이 없어요.</b><br>보고 싶은 영상을 눌러 재생해 보세요.']
+      : state.view === 'done' ? ['✅', '<b>오늘 체크한 영상이 없어요.</b><br>본 영상은 <b>봤어요</b> 버튼으로 남길 수 있어요.']
+      : ['🔎', '<b>찾는 영상이 없어요.</b><br>다른 단어로 찾아보거나 주제를 바꿔 보세요.'];
+    $('#list').innerHTML = '<div class="empty"><span class="big">' + msg[0] + '</span>' + msg[1] + '</div>';
+  } else {
+    $('#list').innerHTML = list.map(cardHTML).join('');
+  }
+  const rd = $('#resetDone');
+  if (rd) rd.onclick = () => { done[todayKey()] = []; writeLS('kep:done', done); render(); toast('오늘 기록을 지웠어요'); };
+}
+
+/* ---------- events (delegation) ---------- */
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-open]');
+  if (open){ openVideo(open.dataset.open); return; }
+  const fav = e.target.closest('[data-fav]');
+  if (fav){ toggleFav(fav.dataset.fav); return; }
+  const doneBtn = e.target.closest('[data-done]');
+  if (doneBtn){ toggleDone(doneBtn.dataset.done); return; }
+});
+
+function toggleFav(vid){
+  favs = favs.includes(vid) ? favs.filter(x => x !== vid) : [vid, ...favs];
+  writeLS('kep:favs', favs);
+  announceFav(vid);
+  render(); syncSheet(vid);
+  toast(favs.includes(vid) ? '즐겨찾기에 담았어요' : '즐겨찾기에서 뺐어요');
+}
+function announceFav(vid){
+  const v = V.get(vid); if (!v) return;
+  const el = document.querySelector('.card[data-vid="' + vid + '"] .fav');
+  if (el){ el.setAttribute('aria-pressed', favs.includes(vid)); el.textContent = favs.includes(vid) ? '❤️' : '♡'; }
+}
+function toggleDone(vid){
+  const k = todayKey();
+  const cur = Array.isArray(done[k]) ? done[k] : [];
+  done[k] = cur.includes(vid) ? cur.filter(x => x !== vid) : [vid, ...cur];
+  writeLS('kep:done', done);
+  render(); syncSheet(vid);
+  toast(done[k].includes(vid) ? '오늘 본 영상에 담았어요 ✓' : '체크를 풀었어요');
+}
+
+/* ---------- search ---------- */
+let qT;
+$('#q').addEventListener('input', e => {
+  const val = e.target.value.trim();
+  $('#clr').classList.toggle('on', !!val);
+  clearTimeout(qT);
+  qT = setTimeout(() => { state.q = val; if (val) state.view = 'topic'; render(); }, 120);
+});
+$('#clr').onclick = () => { $('#q').value = ''; $('#clr').classList.remove('on'); state.q = ''; render(); $('#q').focus(); };
+
+/* ---------- sheet ---------- */
+const sheet = $('#sheet'), player = $('#player');
+let curVid = null;
+
+function openVideo(vid){
+  const v = V.get(vid); if (!v) return;
+  curVid = vid;
+  const t = T.get(v.topic);
+  $('#sheetKicker').textContent = t.emoji + ' ' + t.name + ' · ' + v.tag;
+  $('#sheetTitle').textContent = v.label;
+  $('#sheetMeta').textContent = v.chan + (v.dur ? ' · ' + v.dur : '');
+  $('#sheetWhy').innerHTML = '<b>왜 좋아요</b> — ' + esc(v.why);
+  $('#sheetOpen').href = 'https://www.youtube.com/watch?v=' + vid;
+  player.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + esc(v.label) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>';
+  recent = [{vid: vid, t: Date.now()}, ...recent.filter(x => (x.vid || x) !== vid)].slice(0, 24);
+  writeLS('kep:recent', recent);
+  syncSheet(vid);
+  renderUpNext(v);
+  sheet.classList.add('on'); sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  renderSaves();
+}
+function syncSheet(vid){
+  if (curVid !== vid) return;
+  const fav = favs.includes(vid), dn = isDone(vid);
+  const fb = $('#sheetFav');
+  fb.setAttribute('aria-pressed', fav); fb.textContent = fav ? '❤️ 즐겨찾기' : '♡ 즐겨찾기';
+  const db = $('#sheetDone');
+  db.classList.toggle('on', dn); db.textContent = dn ? '✓ 오늘 봤어요' : '✓ 오늘 봤어요';
+  db.setAttribute('aria-pressed', dn);
+}
+function renderUpNext(v){
+  const same = DATA.videos.filter(x => x.topic === v.topic && x.vid !== v.vid).slice(0, 3);
+  if (!same.length){ $('#upnext').hidden = true; return; }
+  $('#upnext').hidden = false;
+  $('#upnext').innerHTML = '<p class="lb">같은 주제로 이어 보기</p>' + same.map(x =>
+    '<button class="row" data-open="' + x.vid + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + x.vid + '/mqdefault.jpg" alt=""><span><span class="t">' + esc(x.label) + '</span><span class="c">' + esc(x.chan + (x.dur ? ' · ' + x.dur : '')) + '</span></span></button>'
+  ).join('');
+}
+function closeSheet(){
+  sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true');
+  player.innerHTML = ''; document.body.style.overflow = ''; curVid = null; render();
+}
+$('#sheetClose').onclick = closeSheet;
+$('#sheetBd').onclick = closeSheet;
+$('#sheetFav').onclick = () => { if (curVid) toggleFav(curVid); };
+$('#sheetDone').onclick = () => { if (curVid) toggleDone(curVid); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet(); });
+
+/* ---------- init ---------- */
+$('#footCount').textContent = DATA.stats.videos;
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
