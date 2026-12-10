@@ -57,14 +57,28 @@ CH_KR = {
     "Ladybird Readers": "레이디버드 리더스",
     "Dr. Seuss": "닥터수스",
     "Usborne": "어스본",
+    "LeapFrog": "리프로그",
+    "HarperKids": "하퍼키즈",
+    "Scholastic Story Corner": "스콜라스틱",
+    "Scholastic Kids": "스콜라스틱",
+    "Scholastic Classic": "스콜라스틱",
+    "Curious George Official": "호기심 많은 조지",
+    "Berenstain Bears": "베렌스타인",
+    "Mystery Science": "미스터리 사이언스 더그",
+    "Crash Course Kids": "크래시코스 키즈",
+    "mathantics": "매스앤틱스",
+    "Mrs. Kim's Building Blocks": "밥북스",
+    "Ladybird Books": "레이디버드",
+    "Vooks - Stories and Read Alouds for Kids": "복스",
+    "Puffin Rock": "퍼핀락",
 }
 
 TOPIC_KEYS = {
-    "phonics": "파닉스 알파벳 소리 읽기 사이트워드",
-    "math": "수학 숫자 연산 구구단 수개념",
-    "science": "과학 실험 우주 자연 동물",
-    "story": "동화 이야기 애니메이션 낭독 그림책",
-    "readers": "리더스 원서 책 낭독 챕터북",
+    "phonics": "파닉스 알파벳 소리 읽기 사이트워드 이중모음 장모음 매직이",
+    "math": "수학 숫자 연산 구구단 수개념 나눗셈 시계 자릿값 큰수 매스앤틱스",
+    "science": "과학 실험 우주 자연 동물 공학 미스터리 사이언스 크래시코스", 
+    "story": "동화 이야기 애니메이션 낭독 그림책 조지 베렌스타인 아서 퍼핀락 클래식",
+    "readers": "리더스 원서 책 낭독 챕터북 밥북스 하퍼키즈 리프로그 스콜라스틱 낭독그림책",
 }
 
 # 화면에 보일 짧은 채널명
@@ -77,6 +91,7 @@ CH_SHORT = {
     "Brightly Storytime": "Brightly Storytime",
     "StorylineOnline": "Storyline Online",
     "Netflix Jr.": "Netflix Jr.",
+    "Mrs. Kim's Building Blocks": "Mrs. Kim (Bob Books)",
 }
 
 by_topic = {}
@@ -128,6 +143,8 @@ payload = {
         "excluded": len(V["bad"]),
         "minutes": round(sum(mins(v["dur"]) for v in videos) / 60),
         "updated": "2026-12-10",
+        "version": "v2",
+        "added": 110,
         "perTopic": {t["id"]: len(by_topic.get(t["id"], [])) for t in TOPICS},
     },
 }

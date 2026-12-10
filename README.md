@@ -1,7 +1,7 @@
 # 투아이 초등 영어영상 (kids-english-plus)
 
 6세 ~ 초등을 위한 **5대 주제 영어영상 추천 PWA**.
-파닉스 · 수개념 · 과학실험 · 스토리 · 리더스 — 공식 채널 영상 70편, 앱 안에서 바로 재생됩니다.
+파닉스 · 수개념 · 과학실험 · 스토리 · 리더스 — 공식 채널 영상 **180편**(주제별 36편), 앱 안에서 바로 재생됩니다.
 
 ## 구성
 
@@ -15,6 +15,8 @@
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `icon-maskable-512.png` | 앱 아이콘 |
 | `tools/harvest.py` | 유튜브 검색 결과에서 후보 영상 수집 |
 | `tools/selection.json` | 사람이 고른 후보 + 한글 제목·추천 이유·태그 |
+| `tools/add_batch2.py` | 2026-12-10 2차 보강(110편) 선정본 병합 스크립트 |
+| `candidates_v2_*.json` | 2차 보강 후보 수집 결과 (주제별) |
 | `tools/verify.py` | 전 영상 YouTube oEmbed 200 검증 → `tools/verified.json` |
 | `tools/make_icons.py` | 아이콘 생성 |
 | `tools/test_ui.py` | Playwright로 탭·검색·즐겨찾기·플레이어 동작 검증 |
@@ -42,5 +44,6 @@ GitHub Pages 기준. 저장소 `hellobaniel-boop/kids-english-plus` 의 `main` �
 ## 데이터 출처
 
 - 영상: 유튜브 공식 채널 (Alphablocks, Numberblocks, Scratch Garden, SciShow Kids, Oxford Owl, Ladybird Readers, PBS KIDS, Storyline Online, Brightly Storytime 등)
-- 임베드 가능 여부: `https://www.youtube.com/oembed?url=...&format=json` **HTTP 200** 전수 확인 (2026-12-10)
+- 임베드 가능 여부: `https://www.youtube.com/oembed?url=...&format=json` **HTTP 200** 전수 확인 (2026-12-10, 180편 전부 200)
+- 2차 보강(2026-12-10): Alphablocks·Nessy·LeapFrog·Numberblocks·Numberjacks·Numberock·Math Antics·SciShow Kids·Mystery Science·Crash Course Kids·Nat Geo Kids·PBS KIDS(Arthur)·The Magic School Bus·Curious George·Berenstain Bears·Storyline Online·Vooks·Brightly Storytime·Scholastic·Oxford Owl·Ladybird·Usborne·HarperKids·Bob Books
 - 전체 목록: `영어영상_리스트.md`
