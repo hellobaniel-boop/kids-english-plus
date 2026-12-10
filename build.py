@@ -72,6 +72,7 @@ CH_SHORT = {
     "Oxford Owl - Learning at Home": "Oxford Owl",
     "Jack Hartmann Kids Music Channel": "Jack Hartmann",
     "Vooks - Stories and Read Alongs": "Vooks",
+    "Vooks - Stories and Read Alouds for Kids": "Vooks",
     "Little Bear - Official": "Little Bear",
     "Brightly Storytime": "Brightly Storytime",
     "StorylineOnline": "Storyline Online",
