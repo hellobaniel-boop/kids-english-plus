@@ -1,5 +1,5 @@
 /* 투아이 초등 영어영상 — 오프라인 껍데기 캐시 (유튜브 영상은 캐시하지 않음) */
-const CACHE = 'kep-v4';
+const CACHE = 'kep-v5';
 const SHELL = [
   './',
   './index.html',

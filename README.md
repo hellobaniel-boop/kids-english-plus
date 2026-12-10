@@ -1,7 +1,7 @@
 # 투아이 초등 영어영상 (kids-english-plus)
 
 6세 ~ 초등을 위한 **5대 주제 영어영상 추천 PWA**.
-파닉스 · 수개념 · 과학실험 · 스토리 · 리더스 — 공식 채널 영상 **300편**, 앱 안에서 바로 재생됩니다.
+파닉스 · 수개념 · 과학실험 · 스토리 · 리더스 — 공식 채널 영상 **360편**, 앱 안에서 바로 재생됩니다.
 - **파닉스 73편 = 6단계 세트** (1 음가 → 2 단모음·CVC → 3 블렌딩 → 4 매직E·장모음 → 5 이중자음·모음 → 6 사이트워드)
 - **스토리 67편 = 시리즈별 칩** (페파피그·개비의 돌하우스·블루이·리틀베어·퍼핀락·아서·매직스쿨버스·조지·베렌스타인·스토리라인 온라인·북스·그림책 낭독·역사)
 - **과학 59편** — `에밀리 원더랩` 칩 + Homeschool Pop · Learn Bright · FreeSchool · TED-Ed
@@ -49,6 +49,6 @@ GitHub Pages 기준. 저장소 `hellobaniel-boop/kids-english-plus` 의 `main` �
 ## 데이터 출처
 
 - 영상: 유튜브 공식 채널 (Alphablocks, Numberblocks, Scratch Garden, SciShow Kids, Oxford Owl, Ladybird Readers, PBS KIDS, Storyline Online, Brightly Storytime 등)
-- 임베드 가능 여부: `https://www.youtube.com/oembed?url=...&format=json` **HTTP 200** 전수 확인 (2026-12-10, 300편 전부 200)
+- 임베드 가능 여부: `https://www.youtube.com/oembed?url=...&format=json` **HTTP 200** 전수 확인 (2026-12-10, 360편 전부 200)
 - 2차 보강(2026-12-10): Alphablocks·Nessy·LeapFrog·Numberblocks·Numberjacks·Numberock·Math Antics·SciShow Kids·Mystery Science·Crash Course Kids·Nat Geo Kids·PBS KIDS(Arthur)·The Magic School Bus·Curious George·Berenstain Bears·Storyline Online·Vooks·Brightly Storytime·Scholastic·Oxford Owl·Ladybird·Usborne·HarperKids·Bob Books
 - 전체 목록: `영어영상_리스트.md`
