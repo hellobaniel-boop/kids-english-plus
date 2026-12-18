@@ -18,7 +18,7 @@ TOPICS = [
      "color": "#4F7FC4", "soft": "#E5EEF9"},
     {"id": "science", "emoji": "🔬", "name": "과학실험", "en": "Science",
      "line": "'왜?' 질문에 답하는 실험·우주·자연",
-     "guide": "에밀리 원더랩으로 집에서 바로 해 보는 실험부터, Learn Bright·FreeSchool로 개념을 넓혀요. 불·칼은 꼭 어른과 함께!",
+     "guide": "에밀리 원더랩·마크로버(CrunchLabs)로 집에서 바로 해 보는 실험부터, Learn Bright·FreeSchool로 개념을 넓혀요. 불·칼은 꼭 어른과 함께!",
      "color": "#4E9377", "soft": "#E3F1EA"},
     {"id": "story", "emoji": "📖", "name": "스토리", "en": "Story",
      "line": "페파피그·블루이·개비부터 그림책 낭독까지 시리즈별로",
@@ -31,7 +31,7 @@ TOPICS = [
 ]
 
 # 태그(칩)를 앞에 세울 주제 — 나머지는 영상 순서대로
-TAG_FIRST = {"science": ["에밀리 원더랩"]}
+TAG_FIRST = {"science": ["에밀리 원더랩", "마크로버"]}
 
 # 채널·시리즈 한글 별칭 (엄마들이 한글로 검색하는 이름)
 CH_KR = {
@@ -86,6 +86,8 @@ CH_KR = {
     "Free School": "프리스쿨",
     "FreeSchool": "프리스쿨",
     "TED-Ed": "테드에드",
+    "Mark Rober": "마크로버",
+    "CrunchLabs": "크런치랩스 마크로버",
     "Hopscotch Songs": "합스카치 송",
     "Little School": "리틀스쿨",
     "KLT": "KLT",
@@ -187,8 +189,8 @@ payload = {
         "checked": len(V["ok"]),
         "excluded": len(V["bad"]),
         "minutes": round(sum(mins(v["dur"]) for v in videos) / 60),
-        "updated": "2026-12-10",
-        "version": "v3",
+        "updated": "2026-12-19",
+        "version": "v4",
         "added": added,
         "perTopic": {t["id"]: sum(1 for v in videos if v["topic"] == t["id"]) for t in TOPICS},
     },

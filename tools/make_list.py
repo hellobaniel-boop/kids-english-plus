@@ -23,7 +23,7 @@ total = sum(len(v) for v in sel.values())
 minutes = round(sum(mins(META[r["vid"]]["dur"]) for rows in sel.values() for r in rows) / 60)
 out = [f"# 6세~초등 5대 주제 영어영상 리스트 (투아이)", "",
        f"- 영상 **{total}편** · 5개 주제 · 총 {minutes}분",
-       "- 확인일 2026-12-10 · 모든 영상 유튜브 oEmbed HTTP 200(임베드 허용) 검증 완료",
+       "- 확인일 2026-12-19 · 모든 영상 유튜브 oEmbed HTTP 200(임베드 허용) 검증 완료",
        "- 앱: `https://hellobaniel-boop.github.io/kids-english-plus/`", ""]
 
 for tid, title in TOPICS:
