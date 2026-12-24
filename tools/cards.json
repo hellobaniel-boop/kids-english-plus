@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "series": "Peppa Pig",
+  "updated": "2026-12-25",
+  "note": "Flashcard sets for the Card Game. English only - no translations.",
+  "sets": {
+    "uDiZzAxCLCc": {
+      "name": "Food Market",
+      "words": [
+        {"t": "market", "p": "🛒"},
+        {"t": "apple", "p": "🍎"},
+        {"t": "carrot", "p": "🥕"},
+        {"t": "bread", "p": "🍞"},
+        {"t": "basket", "p": "🧺"}
+      ],
+      "phrases": [
+        {"t": "Let's go to the market!", "p": "🛒"},
+        {"t": "Can I have an apple?", "p": "🍎"},
+        {"t": "Put it in the basket.", "p": "🧺"}
+      ],
+      "questions": [
+        {"t": "What do we buy at the market?", "p": "🍎", "a": "Fruit and bread!"},
+        {"t": "Where do we put the food?", "p": "🧺", "a": "In the basket!"}
+      ]
+    },
+    "JrPKBexea6A": {
+      "name": "Summer Games",
+      "words": [
+        {"t": "sun", "p": "☀️"},
+        {"t": "pool", "p": "🏊"},
+        {"t": "ball", "p": "⚽"},
+        {"t": "medal", "p": "🏅"},
+        {"t": "splash", "p": "💦"}
+      ],
+      "phrases": [
+        {"t": "Let's jump in the pool!", "p": "🏊"},
+        {"t": "I can win the race!", "p": "🏅"},
+        {"t": "What a big splash!", "p": "💦"}
+      ],
+      "questions": [
+        {"t": "Where do we swim?", "p": "🏊", "a": "In the pool!"},
+        {"t": "What is the weather like in summer?", "p": "☀️", "a": "Hot and sunny!"}
+      ]
+    },
+    "2ANhiUq5j4Q": {
+      "name": "Camper Van",
+      "words": [
+        {"t": "camper van", "p": "🚐"},
+        {"t": "tent", "p": "⛺"},
+        {"t": "flashlight", "p": "🔦"},
+        {"t": "bed", "p": "🛏️"},
+        {"t": "star", "p": "⭐"}
+      ],
+      "phrases": [
+        {"t": "Let's sleep in the camper van!", "p": "🚐"},
+        {"t": "Turn on the flashlight.", "p": "🔦"},
+        {"t": "Good night, everyone!", "p": "🌙"}
+      ],
+      "questions": [
+        {"t": "Where do they sleep?", "p": "🚐", "a": "In the camper van!"},
+        {"t": "What can we see at night?", "p": "⭐", "a": "Stars in the sky!"}
+      ]
+    },
+    "bAh_UvgnVl4": {
+      "name": "Adventure",
+      "words": [
+        {"t": "map", "p": "🗺️"},
+        {"t": "treasure", "p": "💎"},
+        {"t": "compass", "p": "🧭"},
+        {"t": "boat", "p": "⛵"},
+        {"t": "mountain", "p": "⛰️"}
+      ],
+      "phrases": [
+        {"t": "Let's go on an adventure!", "p": "🗺️"},
+        {"t": "Follow the map!", "p": "🧭"},
+        {"t": "Look at the treasure!", "p": "💎"}
+      ],
+      "questions": [
+        {"t": "What helps us find the way?", "p": "🧭", "a": "A map and a compass!"},
+        {"t": "What floats on the water?", "p": "⛵", "a": "A boat!"}
+      ]
+    },
+    "_8j4Vxb4DRI": {
+      "name": "Hot or Cold?",
+      "words": [
+        {"t": "sun", "p": "☀️"},
+        {"t": "snow", "p": "❄️"},
+        {"t": "wind", "p": "🌬️"},
+        {"t": "rain", "p": "🌧️"},
+        {"t": "cloud", "p": "☁️"}
+      ],
+      "phrases": [
+        {"t": "It's hot today!", "p": "☀️"},
+        {"t": "It's cold outside!", "p": "❄️"},
+        {"t": "Look at the rain!", "p": "🌧️"}
+      ],
+      "questions": [
+        {"t": "What do we wear when it's cold?", "p": "🧤", "a": "A coat and gloves!"},
+        {"t": "What falls from the clouds?", "p": "🌧️", "a": "Rain and snow!"}
+      ]
+    },
+    "2aWUgbdD4L0": {
+      "name": "Perfume",
+      "words": [
+        {"t": "flower", "p": "🌸"},
+        {"t": "perfume", "p": "🧴"},
+        {"t": "rose", "p": "🌹"},
+        {"t": "nose", "p": "👃"},
+        {"t": "gift", "p": "🎁"}
+      ],
+      "phrases": [
+        {"t": "It smells so good!", "p": "🌸"},
+        {"t": "Let's make perfume!", "p": "🧴"},
+        {"t": "This gift is for you.", "p": "🎁"}
+      ],
+      "questions": [
+        {"t": "What does perfume smell like?", "p": "🌹", "a": "It smells like flowers!"},
+        {"t": "Who can you give a gift to?", "p": "🎁", "a": "I can give it to Mummy!"}
+      ]
+    },
+    "lJx753KxYZE": {
+      "name": "Madame Gazelle's House",
+      "words": [
+        {"t": "house", "p": "🏠"},
+        {"t": "door", "p": "🚪"},
+        {"t": "tea", "p": "🍵"},
+        {"t": "cake", "p": "🎂"},
+        {"t": "garden", "p": "🌳"}
+      ],
+      "phrases": [
+        {"t": "Welcome to my house!", "p": "🏠"},
+        {"t": "Please come in.", "p": "🚪"},
+        {"t": "Thank you for the tea.", "p": "🍵"}
+      ],
+      "questions": [
+        {"t": "Whose house do they visit?", "p": "🏠", "a": "Madame Gazelle's house!"},
+        {"t": "What do they drink?", "p": "🍵", "a": "Tea!"}
+      ]
+    },
+    "U_Or0ubS5j4": {
+      "name": "New Baby",
+      "words": [
+        {"t": "baby", "p": "👶"},
+        {"t": "sister", "p": "👧"},
+        {"t": "bottle", "p": "🍼"},
+        {"t": "nap", "p": "😴"},
+        {"t": "hug", "p": "🤗"}
+      ],
+      "phrases": [
+        {"t": "The baby is here!", "p": "👶"},
+        {"t": "I am a big sister!", "p": "👧"},
+        {"t": "Be gentle with the baby.", "p": "🤗"}
+      ],
+      "questions": [
+        {"t": "Who is the new baby?", "p": "👶", "a": "Peppa's little brother!"},
+        {"t": "How do we hold a baby?", "p": "🤗", "a": "Soft and gentle!"}
+      ]
+    },
+    "4_q6z0xhV0I": {
+      "name": "New Road",
+      "words": [
+        {"t": "road", "p": "🛣️"},
+        {"t": "truck", "p": "🚚"},
+        {"t": "cones", "p": "🚧"},
+        {"t": "worker", "p": "👷"},
+        {"t": "stop", "p": "🛑"}
+      ],
+      "phrases": [
+        {"t": "Stop! The road is closed.", "p": "🛑"},
+        {"t": "The truck is very big.", "p": "🚚"},
+        {"t": "Let's build a new road!", "p": "🛣️"}
+      ],
+      "questions": [
+        {"t": "Who builds the new road?", "p": "👷", "a": "Mr Bull and his team!"},
+        {"t": "What do we see on the road?", "p": "🚧", "a": "Cones and trucks!"}
+      ]
+    },
+    "-iSrrWP5_So": {
+      "name": "Peppa's Shop",
+      "words": [
+        {"t": "shop", "p": "🏪"},
+        {"t": "money", "p": "💰"},
+        {"t": "cart", "p": "🛒"},
+        {"t": "tag", "p": "🏷️"},
+        {"t": "bag", "p": "🛍️"}
+      ],
+      "phrases": [
+        {"t": "How much is it?", "p": "💰"},
+        {"t": "I want to buy this.", "p": "🛒"},
+        {"t": "Thank you! Come again!", "p": "🏪"}
+      ],
+      "questions": [
+        {"t": "What can you buy in a shop?", "p": "🏪", "a": "Toys and food!"},
+        {"t": "What do we use to pay?", "p": "💰", "a": "Money!"}
+      ]
+    },
+    "Y5KcJFLOhAs": {
+      "name": "The Library",
+      "words": [
+        {"t": "book", "p": "📖"},
+        {"t": "library", "p": "📚"},
+        {"t": "card", "p": "🎫"},
+        {"t": "quiet", "p": "🤫"},
+        {"t": "bag", "p": "🎒"}
+      ],
+      "phrases": [
+        {"t": "Let's go to the library!", "p": "📚"},
+        {"t": "Please be quiet.", "p": "🤫"},
+        {"t": "Can I borrow this book?", "p": "📖"}
+      ],
+      "questions": [
+        {"t": "What can we borrow at the library?", "p": "📖", "a": "Books!"},
+        {"t": "What voice do we use there?", "p": "🤫", "a": "A quiet voice!"}
+      ]
+    },
+    "ctsGpMmVqO8": {
+      "name": "Richard Rabbit",
+      "words": [
+        {"t": "rabbit", "p": "🐰"},
+        {"t": "dinosaur", "p": "🦖"},
+        {"t": "toy", "p": "🧸"},
+        {"t": "friend", "p": "🧒"},
+        {"t": "blocks", "p": "🧱"}
+      ],
+      "phrases": [
+        {"t": "Come and play with me!", "p": "🧸"},
+        {"t": "Let's play dinosaurs!", "p": "🦖"},
+        {"t": "Can I have a turn?", "p": "🧱"}
+      ],
+      "questions": [
+        {"t": "Who comes to play?", "p": "🐰", "a": "Richard Rabbit!"},
+        {"t": "What do they play with?", "p": "🦖", "a": "Toys and dinosaurs!"}
+      ]
+    }
+  }
+}

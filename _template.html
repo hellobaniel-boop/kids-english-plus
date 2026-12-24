@@ -261,6 +261,92 @@ a{color:inherit}
   max-width:88vw; overflow:hidden; text-overflow:ellipsis;
 }
 .toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- pretandard for card game ---------- */
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+
+/* ---------- 🎴 Card Game ---------- */
+.cg{position:fixed; inset:0; z-index:150; display:none; flex-direction:column; overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 100% 0%, #FBF0CE 0%, rgba(251,240,206,0) 55%),
+    radial-gradient(100% 70% at 0% 10%, #E7EFE2 0%, rgba(231,239,226,0) 55%),
+    #FCF6E8;
+  color:#1E3D2E; -webkit-user-select:none; user-select:none; touch-action:manipulation;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Segoe UI',Roboto,sans-serif}
+.cg.on{display:flex}
+.cg-top{display:flex; align-items:center; gap:10px; width:100%; max-width:640px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top)) 14px 0; flex:none}
+.cg-x{width:42px; height:42px; flex:none; border-radius:50%; border:1px solid rgba(30,61,46,.16); background:#fff; color:#1E3D2E; font:inherit; font-size:17px; cursor:pointer; display:grid; place-items:center}
+.cg-brand{flex:1; text-align:center; font-size:15px; font-weight:800; letter-spacing:.05em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cg-pill{width:66px; height:42px; flex:none; border-radius:999px; border:1px solid rgba(30,61,46,.16); background:#fff; color:#1E3D2E; font:inherit; font-size:13.5px; font-weight:800; cursor:pointer; transition:.15s}
+.cg-pill[aria-pressed="true"]{background:#1E3D2E; border-color:#1E3D2E; color:#FCF6E8}
+.cg-tabs{display:flex; gap:4px; padding:4px; margin:10px auto 0; border-radius:999px; background:rgba(30,61,46,.08); flex:none}
+.cg-tab{appearance:none; border:0; background:transparent; border-radius:999px; padding:9px 17px; font:inherit; font-size:13.5px; font-weight:800; color:#5C6C60; cursor:pointer; transition:.16s}
+.cg-tab[aria-selected="true"]{background:#1E3D2E; color:#FCF6E8; box-shadow:0 4px 12px rgba(30,61,46,.22)}
+.cg-stage{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:12px 18px 8px; width:100%}
+.cg-prog{display:flex; align-items:center; gap:10px; width:min(620px, 100%); flex:none}
+.cg-badge{font-size:13px; font-weight:800; letter-spacing:.03em; padding:3px 11px; border-radius:999px; background:#fff; border:1px solid rgba(30,61,46,.14)}
+.cg-bar{flex:1; height:6px; border-radius:999px; background:rgba(30,61,46,.12); overflow:hidden}
+.cg-bar i{display:block; height:100%; width:0; border-radius:999px; background:#1E3D2E; transition:width .22s ease}
+.cg-card{--cg-soft:#E8F0E4; width:min(600px, 100%); background:#fff; border:1px solid rgba(30,61,46,.10); border-radius:30px;
+  box-shadow:0 18px 46px rgba(30,61,46,.13); padding:clamp(16px, 3.2vh, 30px) 22px clamp(18px, 3.4vh, 32px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(10px, 2.2vh, 20px); text-align:center; cursor:default}
+.cg-card.t-phrases{--cg-soft:#FBEFC9}
+.cg-card.t-questions{--cg-soft:#FBE6E1}
+.cg-card.cg-locked{cursor:pointer}
+.cg-card.pop{animation:cgpop .26s ease}
+@keyframes cgpop{from{transform:scale(.95); opacity:.35} to{transform:scale(1); opacity:1}}
+.cg-pic{width:clamp(150px, 29vh, 250px); height:clamp(150px, 29vh, 250px); border-radius:50%; display:grid; place-items:center; flex:none;
+  font-size:clamp(92px, 19vh, 168px); line-height:1;
+  font-family:'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif;
+  background:radial-gradient(circle at 34% 28%, #fff 0%, var(--cg-soft) 72%);
+  box-shadow:inset 0 0 0 1px rgba(30,61,46,.07)}
+.cg-text{font-weight:800; color:#1E3D2E; letter-spacing:-.02em; line-height:1.16; max-width:100%; transition:filter .2s, opacity .2s}
+.cg-card.t-words .cg-text{font-size:clamp(42px, 8.6vw, 76px)}
+.cg-card.t-phrases .cg-text{font-size:clamp(27px, 5.6vw, 46px); line-height:1.25}
+.cg-card.t-questions .cg-text{font-size:clamp(25px, 5.2vw, 42px); line-height:1.28}
+.cg-ans{margin-top:-4px; font-size:clamp(18px, 2.2vw, 24px); font-weight:700; color:#6C7B70}
+.cg-ans[hidden]{display:none}
+.cg-card.cg-locked .cg-text{filter:blur(16px); opacity:.4}
+.cg-card.cg-locked .cg-ans{visibility:hidden}
+.cg-locktip{display:none; font-size:12.5px; font-weight:700; color:#93A095; letter-spacing:.02em}
+.cg-card.cg-locked .cg-locktip{display:block}
+.cg-done{display:flex; flex-direction:column; align-items:center; gap:8px; width:min(600px, 100%); background:#fff; border:1px solid rgba(30,61,46,.10); border-radius:30px;
+  box-shadow:0 18px 46px rgba(30,61,46,.13); padding:clamp(26px, 5vh, 46px) 22px; text-align:center; animation:cgpop .3s ease}
+.cg-done[hidden]{display:none}
+.cg-done-pic{font-size:clamp(64px, 12vh, 108px); line-height:1}
+.cg-done-stars{font-size:clamp(24px, 4vh, 34px); letter-spacing:4px; line-height:1}
+.cg-done-title{margin:0; font-size:clamp(30px, 5vw, 46px); font-weight:800; letter-spacing:-.03em}
+.cg-done-sub{font-size:15px; font-weight:700; color:#6C7B70}
+.cg-done-btns{display:flex; gap:8px; margin-top:12px; width:100%; justify-content:center; flex-wrap:wrap}
+.cg-done-btns .cg-ctl{min-width:148px; flex:0 1 auto; padding:6px 18px}
+.cg-ctrls{display:grid; grid-template-columns:1fr 1.12fr 1.3fr 1fr; gap:8px; width:min(620px, 100%); margin:0 auto; padding:8px 14px calc(12px + env(safe-area-inset-bottom)); flex:none}
+.cg-ctl{appearance:none; min-height:58px; padding:6px 4px; border-radius:18px; border:1.5px solid rgba(30,61,46,.18); background:#fff; color:#1E3D2E;
+  font:inherit; font-size:clamp(13.5px, 3.6vw, 16px); font-weight:800; letter-spacing:-.01em; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; transition:transform .12s, background .15s, opacity .15s}
+.cg-ctl:active{transform:scale(.96)}
+.cg-ctl:disabled{opacity:.32; pointer-events:none}
+.cg-timer{font-variant-numeric:tabular-nums; background:#F6DA7F; border-color:#E7C55C}
+.cg-timer.run{background:linear-gradient(90deg, #EFC64E calc(var(--p, 0) * 100%), #F6DA7F 0); border-color:#DFB73F}
+.cg-timer.done{background:#1E3D2E; border-color:#1E3D2E; color:#FCF6E8}
+.cg-listen{background:#1E3D2E; border-color:#1E3D2E; color:#FCF6E8}
+.cg-listen.speaking{background:#2F5C46}
+
+/* card-game entry points inside the main app */
+.cg-banner{display:flex; align-items:center; gap:8px; width:100%; margin-top:10px; padding:12px 14px; border-radius:16px; border:1.5px solid #E7C55C; background:#F6DA7F; color:#1E3D2E; font:inherit; font-size:13.6px; font-weight:800; cursor:pointer; text-align:left; box-shadow:0 4px 14px rgba(30,61,46,.10)}
+.cg-banner .n{margin-left:auto; font-size:12px; font-weight:800; color:rgba(30,61,46,.72)}
+.cg-banner .ar{font-size:16px; color:rgba(30,61,46,.55)}
+.mini.cgbtn{background:#FCF6E8; border-color:rgba(30,61,46,.25); color:#1E3D2E; font-weight:800}
+.pact.cgpact{background:#F6DA7F; border-color:#E7C55C; color:#1E3D2E; font-weight:800}
+.pact[hidden]{display:none}
+.cgset{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); display:flex; gap:12px; padding:10px}
+.cgset img{width:112px; height:63px; object-fit:cover; border-radius:11px; flex:none; background:var(--cream3)}
+.cgset .b{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.cgset h3{margin:0; font-size:14.8px; font-weight:800; letter-spacing:-.02em; color:#1E3D2E}
+.cgset .m{margin:0; font-size:11.4px; color:var(--ink-mute); font-weight:700}
+.cgset .cnt{margin:2px 0 0; font-size:11.5px; color:var(--ink-soft); font-weight:600}
+.cgset .foot{display:flex; gap:6px; margin-top:6px}
 </style>
 </head>
 <body>
@@ -290,8 +376,9 @@ a{color:inherit}
   </main>
 
   <div class="foot-note">
-    <b>영상 <span id="footCount">370</span>편 · 2026-12-19 확인</b><br>
-    모든 영상은 유튜브 공식 채널의 것이고, 앱 안에서 바로 재생되는지(임베드 허용)를 하나씩 확인했어요. 재생이 안 되는 영상이 있으면 알려 주세요. 기록(즐겨찾기·최근 본·오늘 본)은 이 기기에만 저장돼요.
+    <b>영상 <span id="footCount">370</span>편 · 2026-12-25 확인</b><br>
+    모든 영상은 유튜브 공식 채널의 것이고, 앱 안에서 바로 재생되는지(임베드 허용)를 하나씩 확인했어요. 재생이 안 되는 영상이 있으면 알려 주세요. 기록(즐겨찾기·최근 본·오늘 본)은 이 기기에만 저장돼요.<br>
+    <b>🎴 Card Game</b> — Cards 버튼이 달린 영상은 시청 후 그림 카드로 Words · Phrases · Questions를 따라 말해요. 카드에는 한글 번역 없이 그림과 영어만 담았어요.
   </div>
 </div>
 
@@ -310,12 +397,53 @@ a{color:inherit}
     <div class="player" id="player"></div>
     <p class="whybox" id="sheetWhy"></p>
     <div class="pacts">
+      <button class="pact cgpact" id="sheetCards" hidden>🎴 Card Game</button>
       <button class="pact main" id="sheetDone">✓ 오늘 봤어요</button>
       <button class="pact" id="sheetFav" aria-pressed="false">♡ 즐겨찾기</button>
       <a class="pact" id="sheetOpen" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
     </div>
     <p class="phint" id="sheetHint">검게만 나오거나 재생이 안 되면 <b>유튜브에서 열기</b>를 눌러 주세요. 인스타 안에서 열었다면 <b>⋯ → 외부 브라우저로 열기</b>가 가장 확실해요.</p>
     <div class="upnext" id="upnext" hidden></div>
+  </div>
+</div>
+<div class="cg" id="cg" role="dialog" aria-modal="true" aria-label="Card Game" aria-hidden="true">
+  <div class="cg-top">
+    <button class="cg-x" id="cgClose" aria-label="Close">✕</button>
+    <span class="cg-brand">🎴 Card Game</span>
+    <button class="cg-pill" id="cgHide" aria-pressed="false" aria-label="Hide or show the English word">Hide</button>
+  </div>
+  <div class="cg-tabs" id="cgTabs" role="tablist" aria-label="Card type">
+    <button class="cg-tab" role="tab" data-cg-tab="words" aria-selected="true">Words</button>
+    <button class="cg-tab" role="tab" data-cg-tab="phrases" aria-selected="false">Phrases</button>
+    <button class="cg-tab" role="tab" data-cg-tab="questions" aria-selected="false">Questions</button>
+  </div>
+  <div class="cg-stage">
+    <div class="cg-prog" id="cgProg">
+      <span class="cg-badge" id="cgBadge">1/5</span>
+      <div class="cg-bar"><i id="cgBar"></i></div>
+    </div>
+    <article class="cg-card t-words" id="cgCard">
+      <div class="cg-pic" id="cgPic">🛒</div>
+      <div class="cg-text" id="cgText">market</div>
+      <div class="cg-ans" id="cgAns" hidden></div>
+      <div class="cg-locktip">Tap to reveal</div>
+    </article>
+    <div class="cg-done" id="cgDone" hidden>
+      <div class="cg-done-pic">🎉</div>
+      <div class="cg-done-stars">⭐ ⭐ ⭐</div>
+      <h2 class="cg-done-title">Great job!</h2>
+      <div class="cg-done-sub" id="cgDoneSub">10 / 10 cards</div>
+      <div class="cg-done-btns">
+        <button class="cg-ctl cg-listen" id="cgWatch">🔁 Watch Again</button>
+        <button class="cg-ctl" id="cgPlay">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <div class="cg-ctrls" id="cgCtrls">
+    <button class="cg-ctl" id="cgPrev" aria-label="Previous card">‹ Prev</button>
+    <button class="cg-ctl cg-timer" id="cgTimer" aria-label="Start 5 second timer"><span class="lab">▶ 5s</span></button>
+    <button class="cg-ctl cg-listen" id="cgListen" aria-label="Listen">🔊 Listen</button>
+    <button class="cg-ctl" id="cgNext" aria-label="Next card">Next ›</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -349,6 +477,7 @@ function toast(msg){
 /* ---------- stats ---------- */
 $('#stats').innerHTML = [
   ['영상', DATA.stats.videos + '편'],
+  ['🎴 카드', (DATA.cardMeta ? DATA.cardMeta.cards : 0) + '장'],
   ['주제', DATA.topics.length + '가지'],
   ['총', DATA.stats.minutes + '분'],
   ['확인', DATA.stats.updated],
@@ -357,6 +486,7 @@ $('#stats').innerHTML = [
 /* ---------- saves row ---------- */
 function renderSaves(){
   const rows = [
+    ['cards', '🎴 Card Game', DATA.cardMeta ? DATA.cardMeta.sets : 0],
     ['fav', '❤️ 즐겨찾기', favs.length],
     ['recent', '🕘 최근 본', recent.length],
     ['done', '✅ 오늘 본', doneToday()],
@@ -389,6 +519,7 @@ function renderTabs(){
 
 /* ---------- filtered list ---------- */
 function currentList(){
+  if (state.view === 'cards') return [];
   if (state.view === 'fav') return favs.map(vid => V.get(vid)).filter(Boolean);
   if (state.view === 'recent') return recent.map(x => V.get(x.vid || x)).filter(Boolean);
   if (state.view === 'done') return (done[todayKey()] || []).map(vid => V.get(vid)).filter(Boolean);
@@ -414,6 +545,13 @@ function renderHead(list){
     return;
   }
   $('#chips').style.display = '';
+  if (state.view === 'cards'){
+    const cm = DATA.cardMeta || {sets: 0, cards: 0, series: ''};
+    $('#head').innerHTML = '<h2>🎴 Card Game<span class="cnt">' + cm.sets + ' sets</span></h2>' +
+      '<p class="line">' + esc(cm.series) + ' · ' + cm.cards + ' cards · Words · Phrases · Questions</p>';
+    $('#chips').innerHTML = '';
+    return;
+  }
   if (state.view !== 'topic'){
     const m = {
       fav: ['❤️ 즐겨찾기', '마음에 든 영상을 모아 두는 곳이에요. 하트를 다시 누르면 빠져요.'],
@@ -429,10 +567,12 @@ function renderHead(list){
   }
   const t = T.get(state.topic);
   const total = DATA.stats.perTopic[t.id] || 0;
+  const hasCg = t.id === 'story' && list.some(v => DATA.cards && DATA.cards[v.vid]);
   $('#head').innerHTML =
     '<h2><span class="em">' + t.emoji + '</span>' + esc(t.name) + '<span class="cnt">' + total + '편</span></h2>' +
     '<p class="line">' + esc(t.line) + '</p>' +
-    '<div class="guide"><span class="g">💡</span><span>' + esc(t.guide) + '</span></div>';
+    '<div class="guide"><span class="g">💡</span><span>' + esc(t.guide) + '</span></div>' +
+    (hasCg ? '<button class="cg-banner" data-cards-hub="1"><span>🎴</span><span>Card Game</span><span class="n">' + DATA.cardMeta.sets + ' sets · ' + DATA.cardMeta.cards + ' cards</span><span class="ar">›</span></button>' : '');
   const tags = DATA.tags[t.id] || [];
   $('#chips').innerHTML = '<button class="chip" data-tag="ALL" aria-pressed="' + (state.tag === 'ALL') + '">전체 <span class="n">' + total + '</span></button>' +
     tags.map(tag => {
@@ -463,6 +603,7 @@ function cardHTML(v){
       '<p class="why">' + esc(v.why) + '</p>' +
       '<div class="foot">' +
         '<button class="mini" data-open="' + v.vid + '">▶ 보기</button>' +
+        (DATA.cards && DATA.cards[v.vid] ? '<button class="mini cgbtn" data-cards="' + v.vid + '">🎴 Cards</button>' : '') +
         '<button class="mini primary" data-done="' + v.vid + '" aria-pressed="' + isDone(v.vid) + '">' + (isDone(v.vid) ? '✓ 오늘 봤어요' : '✓ 봤어요') + '</button>' +
       '</div>' +
     '</div>' +
@@ -478,7 +619,9 @@ function render(){
     // 검색은 전체 주제에서
   }
   renderHead(list);
-  if (!list.length){
+  if (state.view === 'cards' && !state.q){
+    $('#list').innerHTML = cardSetsHTML();
+  } else if (!list.length){
     const msg = state.view === 'fav' ? ['🤍', '<b>아직 즐겨찾기가 없어요.</b><br>카드의 하트를 눌러 담아 보세요.']
       : state.view === 'recent' ? ['🕘', '<b>아직 튼 영상이 없어요.</b><br>보고 싶은 영상을 눌러 재생해 보세요.']
       : state.view === 'done' ? ['✅', '<b>오늘 체크한 영상이 없어요.</b><br>본 영상은 <b>봤어요</b> 버튼으로 남길 수 있어요.']
@@ -493,6 +636,13 @@ function render(){
 
 /* ---------- events (delegation) ---------- */
 document.addEventListener('click', e => {
+  const hub = e.target.closest('[data-cards-hub]');
+  if (hub){
+    state.view = 'cards'; state.q = ''; state.tag = 'ALL'; $('#q').value = ''; $('#clr').classList.remove('on');
+    render(); window.scrollTo({top: 0, behavior: 'smooth'}); return;
+  }
+  const cgBtn = e.target.closest('[data-cards]');
+  if (cgBtn){ openCards(cgBtn.dataset.cards); return; }
   const open = e.target.closest('[data-open]');
   if (open){ openVideo(open.dataset.open); return; }
   const fav = e.target.closest('[data-fav]');
@@ -545,6 +695,7 @@ function openVideo(vid){
   $('#sheetMeta').textContent = v.chan + (v.dur ? ' · ' + v.dur : '');
   $('#sheetWhy').innerHTML = '<b>왜 좋아요</b> — ' + esc(v.why);
   $('#sheetOpen').href = 'https://www.youtube.com/watch?v=' + vid;
+  $('#sheetCards').hidden = !(DATA.cards && DATA.cards[vid]);
   player.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="' + esc(v.label) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>';
   recent = [{vid: vid, t: Date.now()}, ...recent.filter(x => (x.vid || x) !== vid)].slice(0, 24);
   writeLS('kep:recent', recent);
@@ -579,7 +730,249 @@ $('#sheetClose').onclick = closeSheet;
 $('#sheetBd').onclick = closeSheet;
 $('#sheetFav').onclick = () => { if (curVid) toggleFav(curVid); };
 $('#sheetDone').onclick = () => { if (curVid) toggleDone(curVid); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (typeof cgEl !== 'undefined' && cgEl && cgEl.classList.contains('on')){
+    if (e.key === 'Escape') closeCards();
+    else if (e.key === 'ArrowLeft') cgGo(-1);
+    else if (e.key === 'ArrowRight') cgGo(1);
+    else if (e.key === ' '){ e.preventDefault(); cgSpeak(); }
+    return;
+  }
+  if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet();
+});
+
+/* ---------- 🎴 Card Game ---------- */
+const CG_TYPES = ['words', 'phrases', 'questions'];
+const cgEl = $('#cg');
+let cgState = { vid: null, tab: 'words', idx: { words: 0, phrases: 0, questions: 0 }, quiz: false, locked: false, done: false };
+let cgTimer = null, cgTimerResetT = null;
+
+function cgSet(vid){ return (DATA.cards && DATA.cards[vid]) || null; }
+function cgCards(vid, tab){ const s = cgSet(vid); return (s && s[tab]) || []; }
+
+function openCards(vid){
+  if (!cgSet(vid)) return;
+  if (sheet.classList.contains('on')) closeSheet();
+  cgState = { vid: vid, tab: 'words', idx: { words: 0, phrases: 0, questions: 0 }, quiz: false, locked: false, done: false };
+  cgEl.classList.add('on'); cgEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  cgResetTimerUI();
+  cgRender(true);
+}
+function closeCards(){
+  cgStopTimer(true);
+  cgEl.classList.remove('on'); cgEl.setAttribute('aria-hidden', 'true');
+  try{ if ('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  if (!sheet.classList.contains('on')) document.body.style.overflow = '';
+  cgState.vid = null;
+}
+
+function cgRender(animate){
+  const set = cgSet(cgState.vid); if (!set) return;
+  const tab = cgState.tab, list = set[tab], i = cgState.idx[tab], card = list[i];
+  if (animate) cgStopTimer(true);
+  cgEl.classList.toggle('done', cgState.done);
+  cgEl.querySelectorAll('.cg-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cgTab === tab)));
+  $('#cgDone').hidden = !cgState.done;
+  $('#cgCard').style.display = cgState.done ? 'none' : '';
+  $('#cgProg').style.display = cgState.done ? 'none' : '';
+  $('#cgCtrls').style.display = cgState.done ? 'none' : '';
+  $('#cgHide').style.visibility = cgState.done ? 'hidden' : 'visible';
+  if (cgState.done){
+    $('#cgDoneSub').textContent = list.length + ' / ' + list.length + ' cards';
+    return;
+  }
+  $('#cgBadge').textContent = (i + 1) + '/' + list.length;
+  $('#cgBar').style.width = ((i + 1) / list.length * 100) + '%';
+  const cardEl = $('#cgCard');
+  cardEl.className = 'cg-card t-' + tab + (cgState.locked ? ' cg-locked' : '');
+  $('#cgPic').textContent = card.p || '';
+  $('#cgText').textContent = card.t;
+  const ans = $('#cgAns');
+  if (tab === 'questions' && card.a){ ans.hidden = false; ans.textContent = 'A. ' + card.a; }
+  else { ans.hidden = true; ans.textContent = ''; }
+  if (animate){ cardEl.classList.remove('pop'); void cardEl.offsetWidth; cardEl.classList.add('pop'); }
+  $('#cgPrev').disabled = i === 0;
+  const hb = $('#cgHide'); hb.textContent = cgState.locked ? 'Show' : 'Hide'; hb.setAttribute('aria-pressed', String(cgState.locked));
+}
+
+function cgGo(delta){
+  if (!cgState.vid || cgState.done) return;
+  const list = cgCards(cgState.vid, cgState.tab);
+  const ni = cgState.idx[cgState.tab] + delta;
+  if (ni < 0) return;
+  if (ni >= list.length){ cgState.done = true; cgRender(true); cgBell(); return; }
+  cgState.idx[cgState.tab] = ni;
+  cgState.locked = cgState.quiz;
+  cgRender(true);
+}
+function cgSetTab(tab){
+  if (CG_TYPES.indexOf(tab) < 0) return;
+  if (cgState.tab === tab && !cgState.done) return;
+  cgState.tab = tab; cgState.done = false; cgState.quiz = false; cgState.locked = false;
+  cgRender(true);
+}
+function cgToggleLock(){
+  if (cgState.done) return;
+  if (cgState.locked){ cgState.locked = false; }
+  else { cgState.quiz = true; cgState.locked = true; }
+  cgApplyLock();
+}
+function cgApplyLock(){
+  $('#cgCard').classList.toggle('cg-locked', cgState.locked);
+  const hb = $('#cgHide'); hb.textContent = cgState.locked ? 'Show' : 'Hide'; hb.setAttribute('aria-pressed', String(cgState.locked));
+}
+
+/* 5s countdown + soft bell */
+function cgResetTimerUI(){
+  const b = $('#cgTimer');
+  b.classList.remove('run', 'done');
+  b.style.setProperty('--p', 0);
+  b.querySelector('.lab').textContent = '▶ 5s';
+}
+function cgStopTimer(reset){
+  if (cgTimer){ cancelAnimationFrame(cgTimer); cgTimer = null; }
+  if (cgTimerResetT){ clearTimeout(cgTimerResetT); cgTimerResetT = null; }
+  if (reset) cgResetTimerUI();
+}
+function cgStartTimer(){
+  if (cgState.done) return;
+  if (cgTimer){ cgStopTimer(true); return; }
+  try{ if ('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  const b = $('#cgTimer'), lab = b.querySelector('.lab');
+  if (cgTimerResetT){ clearTimeout(cgTimerResetT); cgTimerResetT = null; }
+  b.classList.remove('done'); b.classList.add('run'); b.style.setProperty('--p', 0);
+  lab.textContent = '5s';
+  const t0 = performance.now(), DUR = 5000;
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / DUR);
+    b.style.setProperty('--p', p);
+    lab.textContent = Math.max(1, Math.ceil((1 - p) * 5)) + 's';
+    if (p < 1){ cgTimer = requestAnimationFrame(tick); }
+    else { cgTimer = null; cgFinishTimer(); }
+  };
+  cgTimer = requestAnimationFrame(tick);
+}
+function cgFinishTimer(){
+  const b = $('#cgTimer');
+  b.classList.remove('run'); b.classList.add('done'); b.style.setProperty('--p', 1);
+  b.querySelector('.lab').textContent = '✓';
+  cgBell();
+  if (cgState.locked){ cgState.locked = false; cgApplyLock(); }
+  cgTimerResetT = setTimeout(() => {
+    cgTimerResetT = null;
+    if (cgEl.classList.contains('on') && !cgState.done && !cgTimer) cgResetTimerUI();
+  }, 1500);
+}
+
+/* North-American (en-US) English voice only — never en-GB / en-AU */
+const US_VOICE_PREFS = ['Google US English', 'Samantha', 'Ava', 'Allison', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira', 'Alex'];
+let usVoice = null;
+function isUSVoice(v){
+  const l = String((v && v.lang) || '').toLowerCase().replace('_', '-');
+  return l === 'en-us';
+}
+function pickUSVoice(){
+  try{
+    const ss = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    const raw = (ss && typeof ss.getVoices === 'function' && ss.getVoices()) || [];
+    const us = Array.prototype.slice.call(raw).filter(isUSVoice);
+    const score = v => {
+      const n = String(v.name || '').toLowerCase();
+      for (let k = 0; k < US_VOICE_PREFS.length; k++) if (n.indexOf(US_VOICE_PREFS[k].toLowerCase()) >= 0) return k;
+      return US_VOICE_PREFS.length + (v.localService ? 0 : 1);
+    };
+    us.sort((a, b) => score(a) - score(b));
+    usVoice = us[0] || null;
+  }catch(e){ usVoice = null; }
+  window.__ttsVoice = usVoice ? { name: usVoice.name, lang: usVoice.lang } : null;
+  return usVoice;
+}
+function speakEn(text){
+  const log = (window.__ttsLog = window.__ttsLog || []);
+  if (!('speechSynthesis' in window) || !window.speechSynthesis){
+    log.push({ text: text, lang: 'en-US', voice: null, supported: false }); return;
+  }
+  try{
+    if (!usVoice || !isUSVoice(usVoice)) pickUSVoice();
+    const voice = (usVoice && isUSVoice(usVoice)) ? usVoice : null;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.04;
+    if (voice) u.voice = voice;
+    log.push({ text: text, lang: u.lang, voice: voice ? voice.name : null, voiceLang: voice ? voice.lang : null, rate: u.rate });
+    speechSynthesis.speak(u);
+  }catch(e){ log.push({ text: text, lang: 'en-US', voice: null, error: String(e) }); }
+}
+if ('speechSynthesis' in window && window.speechSynthesis){
+  try{
+    if (typeof speechSynthesis.addEventListener === 'function') speechSynthesis.addEventListener('voiceschanged', pickUSVoice);
+    speechSynthesis.onvoiceschanged = pickUSVoice;
+    pickUSVoice();
+  }catch(e){}
+}
+
+/* soft two-note bell (WebAudio, no audio file) */
+let cgAC = null;
+function cgBell(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    cgAC = cgAC || new AC();
+    if (cgAC.state === 'suspended') cgAC.resume();
+    const t0 = cgAC.currentTime + 0.01;
+    [[880, 0], [1318.5, 0.14]].forEach(pair => {
+      const o = cgAC.createOscillator(), g = cgAC.createGain();
+      o.type = 'sine'; o.frequency.value = pair[0];
+      g.gain.setValueAtTime(0.0001, t0 + pair[1]);
+      g.gain.exponentialRampToValueAtTime(0.11, t0 + pair[1] + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + pair[1] + 0.55);
+      o.connect(g); g.connect(cgAC.destination);
+      o.start(t0 + pair[1]); o.stop(t0 + pair[1] + 0.6);
+    });
+  }catch(e){}
+}
+
+function cgSpeak(){
+  if (!cgState.vid || cgState.done) return;
+  const c = cgCards(cgState.vid, cgState.tab)[cgState.idx[cgState.tab]];
+  if (!c) return;
+  speakEn(c.t);
+  const lb = $('#cgListen'); lb.classList.add('speaking');
+  setTimeout(() => lb.classList.remove('speaking'), 700);
+}
+
+function cardSetsHTML(){
+  const cm = DATA.cardMeta || {series: ''};
+  return Object.keys(DATA.cards || {}).map(vid => {
+    const s = DATA.cards[vid], v = V.get(vid);
+    const n = s.words.length + s.phrases.length + s.questions.length;
+    return '<article class="cgset" data-vid="' + vid + '">' +
+      '<img loading="lazy" src="https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg" alt="">' +
+      '<div class="b">' +
+        '<h3>' + esc(s.name) + '</h3>' +
+        '<p class="m">' + esc(cm.series + (v && v.dur ? ' · ' + v.dur : '')) + '</p>' +
+        '<p class="cnt">🎴 ' + n + ' cards · W ' + s.words.length + ' · P ' + s.phrases.length + ' · Q ' + s.questions.length + '</p>' +
+        '<div class="foot">' +
+          '<button class="mini" data-open="' + vid + '">▶ Watch</button>' +
+          '<button class="mini primary" data-cards="' + vid + '">🎴 Cards</button>' +
+        '</div>' +
+      '</div></article>';
+  }).join('');
+}
+
+$('#cgClose').onclick = closeCards;
+$('#cgPrev').onclick = () => cgGo(-1);
+$('#cgNext').onclick = () => cgGo(1);
+$('#cgTimer').onclick = cgStartTimer;
+$('#cgListen').onclick = cgSpeak;
+$('#cgHide').onclick = cgToggleLock;
+$('#cgCard').onclick = () => { if (cgState.locked){ cgState.locked = false; cgApplyLock(); } };
+cgEl.querySelectorAll('.cg-tab').forEach(b => { b.onclick = () => cgSetTab(b.dataset.cgTab); });
+$('#cgPlay').onclick = () => { cgState.idx[cgState.tab] = 0; cgState.done = false; cgState.locked = cgState.quiz; cgRender(true); };
+$('#cgWatch').onclick = () => { const vid = cgState.vid; closeCards(); if (vid) openVideo(vid); };
+$('#sheetCards').onclick = () => { const vid = curVid; if (vid && cgSet(vid)) openCards(vid); };
 
 /* ---------- init ---------- */
 $('#footCount').textContent = DATA.stats.videos;

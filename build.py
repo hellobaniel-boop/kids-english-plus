@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """6세~초등 5대 주제 영어영상 웹앱 빌드: tools/selection.json(순서) + tools/verified.json(검증 메타) → index.html"""
-import json, pathlib
+import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent if False else pathlib.Path(__file__).resolve().parent
 V = json.loads((ROOT / "tools/verified.json").read_text(encoding="utf-8"))
@@ -179,18 +179,45 @@ def mins(d):
 
 
 added = len(videos) - 180
+
+# 🎴 플래시카드(Card Game) 세트 — tools/cards.json → index.html 안에 인라인 주입
+CARDS_SRC = json.loads((ROOT / "tools/cards.json").read_text(encoding="utf-8"))
+CARD_SETS = CARDS_SRC["sets"]
+_card_blob = json.dumps(CARD_SETS, ensure_ascii=False)
+assert not re.search(r"[가-힣]", _card_blob), "카드 데이터에 한글 해석/번역이 들어가면 안 돼요 (0건 원칙)"
+_vids = {v["vid"] for v in videos}
+for _vid, _st in CARD_SETS.items():
+    assert _vid in _vids, f"카드 세트의 영상이 영상 목록에 없어요: {_vid}"
+    assert _st.get("name") and not re.search(r"[가-힣]", _st["name"]), _vid
+    assert 4 <= len(_st["words"]) <= 5, (_vid, "words")
+    assert 2 <= len(_st["phrases"]) <= 3, (_vid, "phrases")
+    assert len(_st["questions"]) == 2, (_vid, "questions")
+    for _kind in ("words", "phrases", "questions"):
+        for _c in _st[_kind]:
+            assert _c.get("t") and _c.get("p"), (_vid, _kind, _c)
+    for _q in _st["questions"]:
+        assert _q.get("a"), (_vid, _q)
+card_meta = {
+    "series": CARDS_SRC.get("series", ""),
+    "sets": len(CARD_SETS),
+    "cards": sum(len(s["words"]) + len(s["phrases"]) + len(s["questions"]) for s in CARD_SETS.values()),
+    "updated": CARDS_SRC.get("updated", ""),
+}
+
 payload = {
     "topics": TOPICS,
     "tags": tags,
     "videos": videos,
     "topicKeys": TOPIC_KEYS,
+    "cards": CARD_SETS,
+    "cardMeta": card_meta,
     "stats": {
         "videos": len(videos),
         "checked": len(V["ok"]),
         "excluded": len(V["bad"]),
         "minutes": round(sum(mins(v["dur"]) for v in videos) / 60),
-        "updated": "2026-12-19",
-        "version": "v4",
+        "updated": "2026-12-25",
+        "version": "v5",
         "added": added,
         "perTopic": {t["id"]: sum(1 for v in videos if v["topic"] == t["id"]) for t in TOPICS},
     },
@@ -203,5 +230,6 @@ assert "__DATA__" not in html
 (ROOT / "index.html").write_text(html, encoding="utf-8")
 print("wrote index.html", len(html), "bytes")
 print({k: v for k, v in payload["stats"].items() if k != "perTopic"})
+print("cards:", card_meta)
 for t in TOPICS:
     print(f'  {t["name"]}: {payload["stats"]["perTopic"][t["id"]]}편  chips={len(tags[t["id"]])}  {tags[t["id"]]}')

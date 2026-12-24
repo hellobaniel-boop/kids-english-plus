@@ -1,12 +1,15 @@
 /* 투아이 초등 영어영상 — 오프라인 껍데기 캐시 (유튜브 영상은 캐시하지 않음) */
-const CACHE = 'kep-v6';
+const CACHE = 'kep-v7';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './fonts/Pretendard-Regular.woff2',
+  './fonts/Pretendard-SemiBold.woff2',
+  './fonts/Pretendard-Bold.woff2'
 ];
 
 self.addEventListener('install', e => {

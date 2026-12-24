@@ -21,6 +21,10 @@
 | `tools/add_batch2.py` | 2026-12-10 2차 보강(110편) 선정본 병합 스크립트 |
 | `candidates_v2_*.json` | 2차 보강 후보 수집 결과 (주제별) |
 | `tools/verify_all.py` | 전 영상 YouTube oEmbed 200 검증(재개 가능) → `tools/verified.json` |
+| `tools/cards.json` | 🎴 Card Game 카드 세트 (페파피그 12편 × Words 5 · Phrases 3 · Questions 2 = 120장, 한글 번역 0건) |
+| `tools/verify_cards.py` | 카드 데이터 전수 검사 (한글 0건 · 개수 규칙 · index.html 인라인 데이터) |
+| `tools/test_ui_v4.py` | Playwright 검수: Card Game 동작 + 기존 기능 회귀 (390×844 · 1024×768) |
+| `fonts/` | 카드 놀이용 Pretendard woff2 3종 (오프라인 캐시 포함) |
 | `tools/make_list.py` | `영어영상_리스트.md` 생성 |
 | `tools/make_icons.py` | 아이콘 생성 |
 | `tools/test_ui.py` | Playwright로 탭·검색·즐겨찾기·플레이어 동작 검증 |
@@ -30,7 +34,9 @@
 ```bash
 python3 tools/verify_all.py  # 영상 임베드 가능 여부 재검증 (oEmbed 200)
 python3 tools/make_list.py   # 목록 마크다운 생성
+python3 tools/verify_cards.py # 🎴 카드 데이터 한글 0건·구성 검사 (build 안에서도 자동 검사)
 python3 build.py             # index.html 생성
+LD_LIBRARY_PATH=/workspace/.chromedeps/usr/lib/x86_64-linux-gnu python3 tools/test_ui_v4.py  # UI 검수 + 스크린샷
 ```
 
 ## 기능
@@ -38,6 +44,12 @@ python3 build.py             # index.html 생성
 - 5개 주제 탭 + 주제별 칩 필터 (파닉스 6단계 / 스토리 시리즈 / 에밀리 원더랩 / 분수 / ORT …)
 - 검색: 한글 시리즈명(넘버블럭스·알파블록스·옥스포드 리딩트리), 영문 제목, 채널, 태그 모두 검색
 - 카드 클릭 → 앱 안 인라인 유튜브 플레이어 (같은 주제 이어 보기 3편 추천)
+- 🎴 **Card Game (1차: 페파피그 12편)** — 영상 시청 → 카드 놀이 → `🔁 Watch Again` 루프
+  - `Words`(그림+단어 5장) · `Phrases`(짧은 문장 3장) · `Questions`(질문+힌트 답 2장) = 편당 10장, 총 120장
+  - `Hide`/`Show`(그림만 보고 말해 본 뒤 공개) · `▶ 5s`(5초 카운트다운 + 부드러운 벨·체크) · `🔊 Listen`(Web Speech API, **`en-US` 북미 음성 고정**, `rate 0.9`) · `‹ Prev` / `Next ›`
+  - 마지막 카드 → `Great job!` + `🔁 Watch Again`(그 영상 다시 열기) + `Play Again`
+  - **한글 해석·번역 0건** — 카드·버튼·힌트 모두 그림 + 영어만 (`tools/verify_cards.py`로 전수 검사)
+  - 진입: 영상 카드의 `🎴 Cards` 버튼 · 플레이어 시트의 `🎴 Card Game` · 상단 `🎴 Card Game` 칩(허브 12세트) · 스토리 헤더 배너
 - ❤️ 즐겨찾기 · 🕘 최근 본 영상 · ✅ 오늘 본 영상 (기기 `localStorage`에만 저장)
 - 홈 화면에 설치 가능한 PWA (오프라인에서도 목록은 열림)
 

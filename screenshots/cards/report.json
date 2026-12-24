@@ -1,0 +1,347 @@
+{
+  "checks": {
+    "home.tabs==5": {
+      "ok": true,
+      "detail": [
+        "🔤\n파닉스\n73편",
+        "🔢\n수개념\n54편",
+        "🔬\n과학실험\n69편",
+        "📖\n스토리\n127편",
+        "📚\n리더스\n47편"
+      ]
+    },
+    "home.videos==370": true,
+    "home.cardsMeta": true,
+    "home.saveChip": {
+      "ok": true,
+      "detail": "🎴 Card Game|12|❤️ 즐겨찾기|0|🕘 최근 본|0|✅ 오늘 본|0"
+    },
+    "home.perTopic": {
+      "ok": true,
+      "detail": {
+        "phonics": 73,
+        "math": 54,
+        "science": 69,
+        "story": 127,
+        "readers": 47
+      }
+    },
+    "home.phonicsCards==73": true,
+    "home.ttsVoiceAtLoad": {
+      "ok": true,
+      "detail": {
+        "name": "Google US English",
+        "lang": "en_US"
+      }
+    },
+    "story.cards==127": true,
+    "story.banner": {
+      "ok": true,
+      "detail": "🎴\nCard Game\n12 sets · 120 cards\n›"
+    },
+    "story.peppaCards12": {
+      "ok": true,
+      "detail": 12
+    },
+    "bluey.noCardsBtn": true,
+    "peppa.cards12": true,
+    "cg.open": true,
+    "cg.badge 1/5": {
+      "ok": true,
+      "detail": "1/5"
+    },
+    "cg.word1": {
+      "ok": true,
+      "detail": [
+        "market",
+        "🛒"
+      ]
+    },
+    "cg.overlayNoHangul": {
+      "ok": true,
+      "detail": []
+    },
+    "cg.mobileNoClip": {
+      "ok": true,
+      "detail": {
+        "card": [
+          18,
+          276,
+          372,
+          645
+        ],
+        "ctrls": [
+          766,
+          844
+        ],
+        "pic": 245,
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    "cg.mobilePicBig": {
+      "ok": true,
+      "detail": 245
+    },
+    "tts.word": {
+      "ok": true,
+      "detail": {
+        "text": "market",
+        "lang": "en-US",
+        "voice": "Google US English",
+        "voiceLang": "en_US",
+        "rate": 0.9
+      }
+    },
+    "cg.hide": {
+      "ok": true,
+      "detail": "Show"
+    },
+    "cg.locktip": true,
+    "cg.show": true,
+    "cg.timer.running": {
+      "ok": true,
+      "detail": "4s"
+    },
+    "cg.timer.done": true,
+    "cg.timer.autoReveal": true,
+    "cg.timer.reset": {
+      "ok": true,
+      "detail": "▶ 5s"
+    },
+    "cg.next2": {
+      "ok": true,
+      "detail": [
+        "2/5",
+        "apple"
+      ]
+    },
+    "cg.quizPersists": true,
+    "cg.tapReveal": true,
+    "cg.prev1": true,
+    "cg.prevDisabled": true,
+    "cg.phrases": {
+      "ok": true,
+      "detail": [
+        "1/3",
+        "Let's go to the market!"
+      ]
+    },
+    "tts.phrase": {
+      "ok": true,
+      "detail": {
+        "text": "Let's go to the market!",
+        "lang": "en-US",
+        "voice": "Google US English",
+        "voiceLang": "en_US",
+        "rate": 0.9
+      }
+    },
+    "cg.phrases3": {
+      "ok": true,
+      "detail": "3/3"
+    },
+    "cg.phrasesDone": {
+      "ok": true,
+      "detail": "3 / 3 cards"
+    },
+    "cg.doneNoHangul": true,
+    "cg.playAgain": true,
+    "cg.questions": {
+      "ok": true,
+      "detail": [
+        "1/2",
+        "What do we buy at the market?",
+        "A. Fruit and bread!"
+      ]
+    },
+    "tts.question": {
+      "ok": true,
+      "detail": {
+        "text": "What do we buy at the market?",
+        "lang": "en-US",
+        "voice": "Google US English",
+        "voiceLang": "en_US",
+        "rate": 0.9
+      }
+    },
+    "cg.done2": {
+      "ok": true,
+      "detail": "2 / 2 cards"
+    },
+    "watchAgain.sheetOn": true,
+    "watchAgain.iframe": {
+      "ok": true,
+      "detail": "https://www.youtube.com/embed/uDiZzAxCLCc?autoplay=1&rel=0&playsinline=1&modestbranding=1"
+    },
+    "sheet.cardsBtn": true,
+    "sheet.cardsBtnOpens": true,
+    "cg.close": true,
+    "cg.closeRestoresScroll": true,
+    "hub.head": {
+      "ok": true,
+      "detail": "🎴 Card Game | 12 sets |  | Peppa Pig · 120 cards · Words · Phrases · Questions"
+    },
+    "hub.sets12": {
+      "ok": true,
+      "detail": 12
+    },
+    "hub.englishOnly": {
+      "ok": true,
+      "detail": []
+    },
+    "hub.openSet": {
+      "ok": true,
+      "detail": [
+        "1/5",
+        "rabbit"
+      ]
+    },
+    "cg.keyboardRight": true,
+    "cg.escape": true,
+    "banner.hub": true,
+    "search": {
+      "ok": true,
+      "detail": 19
+    },
+    "player.open": true,
+    "player.noCardsBtnOnPhonics": true,
+    "doneFav": true,
+    "tts.noGbAu": {
+      "ok": true,
+      "detail": {
+        "onlyGbAu": null,
+        "restored": {
+          "name": "Google US English",
+          "lang": "en_US"
+        },
+        "listeners": "function"
+      }
+    },
+    "mobile.noConsoleErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "tablet.noClip": {
+      "ok": true,
+      "detail": {
+        "card": [
+          212,
+          232,
+          812,
+          613
+        ],
+        "ctrls": [
+          690,
+          768
+        ],
+        "pic": 223,
+        "textSize": "76px",
+        "sw": 1024,
+        "iw": 1024
+      }
+    },
+    "tablet.overlayNoHangul": true,
+    "tablet.noConsoleErrors": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "shots": [
+    "/workspace/work/kids-english-plus/screenshots/cards/01-mobile-390x844-words.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/01b-mobile-390x844-hidden.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/02-mobile-390x844-questions.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/03-mobile-390x844-done.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/04-mobile-390x844-hub.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/05-tablet-1024x768-words.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/06-tablet-1024x768-phrases.png",
+    "/workspace/work/kids-english-plus/screenshots/cards/07-tablet-1024x768-questions.png"
+  ],
+  "home_stats": "영상 370편 | 🎴 카드 120장 | 주제 5가지 | 총 4879분 | 확인 2026-12-25",
+  "perTopic": {
+    "phonics": 73,
+    "math": 54,
+    "science": 69,
+    "story": 127,
+    "readers": 47
+  },
+  "story_chips": [
+    "전체\n127",
+    "페파피그\n12",
+    "개비의 돌하우스\n10",
+    "블루이\n11",
+    "리틀베어\n10",
+    "퍼핀락\n10",
+    "아서\n10",
+    "매직스쿨버스\n10",
+    "호기심 많은 조지\n9",
+    "베렌스타인\n9",
+    "스토리라인 온라인\n10",
+    "북스\n9",
+    "그림책 낭독\n9",
+    "이야기로 배우는 역사\n8"
+  ],
+  "mobile_words_layout": {
+    "card": [
+      18,
+      276,
+      372,
+      645
+    ],
+    "ctrls": [
+      766,
+      844
+    ],
+    "pic": 245,
+    "sw": 390,
+    "iw": 390
+  },
+  "speak_word": {
+    "text": "market",
+    "lang": "en-US",
+    "voice": "Google US English",
+    "voiceLang": "en_US",
+    "rate": 0.9
+  },
+  "hub_titles": [
+    "Food Market",
+    "Summer Games",
+    "Camper Van",
+    "Adventure",
+    "Hot or Cold?",
+    "Perfume",
+    "Madame Gazelle's House",
+    "New Baby",
+    "New Road",
+    "Peppa's Shop",
+    "The Library",
+    "Richard Rabbit"
+  ],
+  "tts_guard": {
+    "onlyGbAu": null,
+    "restored": {
+      "name": "Google US English",
+      "lang": "en_US"
+    },
+    "listeners": "function"
+  },
+  "mobile_console_errors": [],
+  "tablet_words_layout": {
+    "card": [
+      212,
+      232,
+      812,
+      613
+    ],
+    "ctrls": [
+      690,
+      768
+    ],
+    "pic": 223,
+    "textSize": "76px",
+    "sw": 1024,
+    "iw": 1024
+  },
+  "tablet_console_errors": [],
+  "fails": []
+}
